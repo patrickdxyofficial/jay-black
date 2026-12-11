@@ -18,8 +18,24 @@
      and the footer's lines where his are (off centre by up to 9.7). Sean's card is not in the design: it follows Mark's.
    - Two changes Patrick asked for after (11-12-26): the gap between Private Coaching and In-Person Intensive doubled
      (14.314 line to line), and the footer 64 below the last card on the main page and Case Studies (his designs: 27).
-   - Lines are drawn as shadows, so they sit exactly where the design's 0.3 strokes do (a 0.3px border is rounded to a
-     whole screen pixel and moves what follows it). Every line height is a whole pixel (WebKit drops a fraction). */
+   - A box's line is a border one screen pixel wide on the box's ::after (so it moves nothing). Until 11-12-26 it was an
+     inset .3px shadow, exactly on the design's 0.3 stroke, but Safari at 3x drew no line at all on a side that fell
+     between two screen pixels: 6 of the 13 boxes had a top or a bottom painted at 20 of 255 against 227 on the other
+     sides (Patrick, on his phone: "the bottoms of them are darker than the rest of the sides and the top"). A border
+     is always put on whole screen pixels, so every side is the same. --hair is the line's width and --hair-a its
+     strength, which together keep the design's 0.3px of ink:
+       1x          1px at .3, one screen pixel
+       1.25x, 1.5x one screen pixel at .375 and .45 (Chrome on a scaled Windows screen)
+       2x to 2.99x .5px, one screen pixel, at .6 and .75 (measured exact in Safari's engine at 2x and in installed
+                   Chrome at 2x and 2.625x)
+       3x and up   1px at .3 again, three screen pixels. NOT one: a third of a pixel has no exact place in Safari's
+                   layout (it works in 64ths), so at 3x a one-pixel line still dropped a side now and then (Private
+                   Coaching's bottom on the main page, 51 of 255 against 207), and .34px became no line at all. A whole
+                   pixel is exact: three pixels at 90 on every side of all 13 boxes, entry animation on or off.
+     Every line height is a whole pixel (WebKit drops a fraction).
+   - Two changes off the button board (Patrick 11-12-26, v/buttons.html option 0): the button has that board's first
+     style (gold gradient, 4px corners, soft light under it) at his Affinity size, and every box has half of that
+     board card's glow round it, on top of the line's own glow. */
 @font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Bold.ttf) format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
@@ -34,9 +50,17 @@
   --stroke: #f4e2b8;                      /* the 0.3 line round the photo and every card */
   --chev: #e0c48f;
   --between: #e0cca8;                     /* the labels */
-  --champagne: #bc973f;                   /* the button, and the glow round the cards */
+  --champagne: #bc973f;                   /* the glow along a box's line (and the button's flat fill until 11-12-26) */
+  --btn-fill: linear-gradient(135deg, #e6cc96 0%, #cba763 46%, #a9854a 100%);      /* the button board's first button */
+  --btn-fill-hi: linear-gradient(135deg, #eed6a4 0%, #d4b06e 46%, #b39052 100%);   /* the same under the mouse */
   --mont: "Montserrat", sans-serif;
+  --hair: 1px; --hair-a: .3;              /* a box's line: one screen pixel and its strength (the header says why) */
 }
+@media (-webkit-min-device-pixel-ratio: 1.25), (min-resolution: 1.25dppx) { .a390 { --hair-a: .375; } }
+@media (-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 1.5dppx) { .a390 { --hair: .5px; --hair-a: .45; } }
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) { .a390 { --hair-a: .6; } }
+@media (-webkit-min-device-pixel-ratio: 2.5), (min-resolution: 2.5dppx) { .a390 { --hair-a: .75; } }
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx) { .a390 { --hair: 1px; --hair-a: .3; } }
 .a390 * { text-wrap: wrap; font-synthesis: none; }
 .k-ff { letter-spacing: -.03em; margin-right: -.008em; }   /* "suffering": each f 30 units closer to the next letter, as in his
    file; the margin puts back the font's own f-e kern (-8), which a span's edge drops */
@@ -46,7 +70,7 @@
 /* the back arrow in one solid grey (#A9A7A1, as the design's): see-through grey would paint the tip twice */
 .a390 .bar-back { color: #a9a7a1; }
 
-/* The 0.3 line round a card (the box is the line's outer edge, so the line runs .15 either side of the design's path) and
+/* The line round a card (the design's 0.3 stroke, drawn one screen pixel wide just inside the box's edge) and
    the champagne glow along it. The glow in the exports is an image of a blurred line: a bell curve centred on the line,
    the same inside and out, peak .165 and sigma 1.17 px on the main page, .136 and 2.63 px on Book a Call and Case Studies
    (fitted to the painted pixels). Drawn here the same way, a 1px ring on the line blurred by that sigma less the ring's own
@@ -56,9 +80,13 @@
 .a-card::before, .a-box::before, .a-case::before { content: ""; position: absolute; inset: .65px; z-index: -1; pointer-events: none;
   box-shadow: 0 0 0 1px rgba(188, 151, 63, var(--glow-a)); filter: blur(var(--glow-blur)); }
 .a-card::after, .a-box::after, .a-case::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  box-shadow: inset 0 0 0 .3px var(--stroke); }
+  border: var(--hair) solid rgba(244, 226, 184, var(--hair-a)); }   /* --stroke #f4e2b8 at the line's strength */
 .a-card { --glow-a: .484; --glow-blur: 1.134px; }
 .a-box, .a-case { --glow-a: .897; --glow-blur: 2.614px; }
+/* The light round a box (Patrick 11-12-26, off the button board's card: "half the glow of this for the boxes on the
+   site"): that card's three shadows (assets/themes/d.css .gilt: 22 and 72 wide outside and 34 wide inside, at .42, .16
+   and .16) at half their strength. It is added to the line's own glow above, which is part of the line as he drew it. */
+.a-card, .a-box, .a-case { box-shadow: 0 0 22px rgba(205, 170, 106, .21), 0 0 72px rgba(205, 170, 106, .08), inset 0 0 34px rgba(205, 170, 106, .08); }
 .chev { position: absolute; top: 50%; transform: translateY(-50%); color: var(--chev); transition: transform .35s var(--ease); }
 @media (hover: hover) {
   .a-card:hover .chev, .a-case:hover .chev { transform: translate(3px, -50%); }
@@ -138,14 +166,18 @@
 .a-mail { margin-top: 35.987px; }   /* 36.287 line to line */
 .a-box-title { font: 700 16px/20px var(--mont); letter-spacing: .005em; word-spacing: .0069em; color: #fff; }
 .a-box-text { margin: var(--b-text) 0 0 .91px; font: 600 12px/17px var(--mont); color: var(--ink-70); }
-/* View Availability: champagne fill, 8.662 corners, no line, Montserrat SemiBold 11 in black, tracked .12em. The words
-   start where the design's do, 54.939 in from the button's edge (centred on the page there): set from the left, not
-   centred, because Safari and Chrome centre tracked words 0.9 px apart */
+/* View Availability, in the button board's first style (Patrick 11-12-26, off v/buttons.html option 0: "apply this
+   style of button"): that button's gold gradient, 4px corners, near-black words and the soft light under it. The size,
+   the place and the type stay his Affinity design's: 223.435 by 43.627 (the board's runs the card's full width, 54
+   tall), Montserrat SemiBold 11 tracked .12em. Until then it was flat champagne #BC973F with 8.662 corners and black
+   words. The words start where the design's do, 54.939 in from the button's edge (centred on the page there): set
+   from the left, not centred, because Safari and Chrome centre tracked words 0.9 px apart */
 .a-btn { display: block; width: 223.435px; height: 43.627px; margin: var(--b-btn) 0 0 calc(56.811px - var(--b-pad-left));
-  padding: var(--b-btn-pad) 0 0 54.939px; border-radius: 8.662px; background: var(--champagne);
-  font: 600 11px/14px var(--mont); letter-spacing: .12em; color: #000; text-align: left; white-space: nowrap;
-  transition: background-color .3s var(--ease), transform .35s var(--ease); }
-@media (hover: hover) { .a-btn:hover { background: #c9a552; } }
+  padding: var(--b-btn-pad) 0 0 54.939px; border-radius: 4px; background: var(--btn-fill);
+  box-shadow: 0 10px 30px rgba(205, 170, 106, .16);
+  font: 600 11px/14px var(--mont); letter-spacing: .12em; color: #0a0907; text-align: left; white-space: nowrap;
+  transition: transform .35s var(--ease); }
+@media (hover: hover) { .a-btn:hover { background: var(--btn-fill-hi); } }
 /* the email in white on a 0.8 white line, the line from 1.118 left of the first letter, 159.051 long. A block, so its
    line is its own 17px and not the line of the box's default font */
 .a-email { position: relative; display: block; width: max-content; margin: var(--b-email) 0 0 2.066px; font: 600 12px/17px var(--mont); color: #fff; }

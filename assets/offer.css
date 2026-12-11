@@ -8,9 +8,9 @@
    - a section's heading: the cards' titles (Bold 16 on 20, white). Its text: a client's story (Medium 12 on 24, 13
      between paragraphs, story.css). The line the copy has in bold: the story's headline (Bold 12 on 21, white).
    - the fee: the name on the main page (Medium 26 on 32).
-   - Book a Call: Book a Time's card, its line, glow and champagne button; the email in white on a 0.8 white line.
+   - Book a Call: Book a Time's card, its line, glow and button; the email in white on a 0.8 white line.
    - View My Case Studies: a card with the main page's card title and chevron.
-   - a rule in the copy between two sections of text: the cards' own 0.3 line and glow, the column's width.
+   - a rule in the copy between two sections of text: the cards' own line and glow, the column's width.
    - the footer: Case Studies' (64 from the last card's line to the copyright's baseline).
    New here, in no locked page: the list (a 3.5 dot in the chevron's gold, each line hung 16 in, 10 between lines) and
    the gaps between the pieces, taken from the locked pages (54 under the band as on Book a Call and Case Studies, 40
@@ -22,8 +22,10 @@
 }
 
 /* ------------------------------------------------------------ the heading on its band */
-/* the band is this box (the other pages paint theirs 214.289 tall on the page itself): #919191 at 3.367%, full width */
-.o-top { background: rgba(145, 145, 145, .03367); padding-bottom: 29.961px; }
+/* the band is this box (the other pages paint theirs 214.289 tall on the page itself), full width. Its grey is the
+   other pages' #919191 but at 12%, not their 3.367% (Patrick 11-12-26: "on my phone screen I can't see them"): it
+   paints #111111 on the black page, where 3.367% painted #050505. Book a Call and Case Studies still have his 3.367%. */
+.o-top { background: rgba(145, 145, 145, .12); padding-bottom: 29.961px; }
 /* two lines, the offer's name over "with Jay Black": 219 holds "In-Person Intensive" (205.11 wide) and is too narrow
    for "Private Coaching with" (233.75), so Chrome and Safari both break before "with" (measured in both) */
 .a-offer .a-title { max-width: 219px; }
@@ -43,12 +45,17 @@
 .o-sec .o-amount { margin-top: 10px; font: 500 26px/32px var(--mont); letter-spacing: .005em; word-spacing: .0066em; color: var(--ink); }
 .o-sec .o-amount + p { margin-top: 14px; }
 
-/* a rule between two sections: the cards' 0.3 line with the same champagne glow (a 1px line blurred by the cards' sigma) */
-/* 40 above and below as padding: an empty box's two margins fold into one and the heading sat on the line */
+/* a rule between two sections: the cards' line (one screen pixel, a390.css --hair) with the same champagne glow (a 1px
+   line blurred by the cards' sigma) */
+/* 40 above and below as padding: an empty box's two margins fold into one and the heading sat on the line.
+   The line is drawn as a box's is, a whole border (both engines put that on exactly one screen pixel), with only its
+   top edge let through: a border on one side alone Safari smeared over two pixels at half strength (82 of 255 at 2x
+   where a box's line paints 144). The box runs 3 past each end so its side lines fall outside the cut. */
 .o-line { position: relative; isolation: isolate; overflow: visible; height: 80px; border: 0; }
 .o-line::before { content: ""; position: absolute; left: 0; right: 0; top: 39.5px; height: 1px; z-index: -1;
   background: rgba(188, 151, 63, .897); filter: blur(2.614px); }
-.o-line::after { content: ""; position: absolute; left: 0; right: 0; top: 40px; height: 0; box-shadow: 0 0 0 .15px var(--stroke); }
+.o-line::after { content: ""; position: absolute; left: -3px; right: -3px; top: 40px; height: 8px; pointer-events: none;
+  border: var(--hair) solid rgba(244, 226, 184, var(--hair-a)); clip-path: inset(-2px 3px 4px 3px); }
 
 /* ------------------------------------------------------------ Book a Call: Book a Time's card, as tall as its words */
 .o-book { height: auto; margin-top: 40px; padding-right: var(--b-pad-left); padding-bottom: 24px; }
