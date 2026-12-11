@@ -138,8 +138,10 @@
 .a-hub .foot { margin-top: var(--h-foot); padding: 0 0 var(--h-foot-bottom); }
 
 /* ------------------------------------------------------------ Book a Call and Case Studies: the heading */
-/* the band behind the heading: #919191 at 3.367%, 214.289 tall, full width */
-.a-book, .a-cases { background: linear-gradient(rgba(145, 145, 145, .03367), rgba(145, 145, 145, .03367)) 0 0 / 100% 214.289px no-repeat, #000; }
+/* the band behind the heading: #919191, 214.289 tall, full width. At 12% since 11-12-26, the offer pages' grey (Patrick:
+   "the gray band on the private coaching page that's currently in GitHub, that's what we'll run with"): it paints
+   #111111 on the black page, where his 3.367% painted #050505 and could not be seen on a phone */
+.a-book, .a-cases { background: linear-gradient(rgba(145, 145, 145, .12), rgba(145, 145, 145, .12)) 0 0 / 100% 214.289px no-repeat, #000; }
 .a-book, .a-cases {
   --p-head: 16.192px; --p-intro: 14px; --p-intro2: 8.15px;   /* fitted */
   --f-copy: 121.682px; --f-legal: 136.887px;   /* fitted */

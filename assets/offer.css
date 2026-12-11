@@ -8,8 +8,9 @@
    - a section's heading: the cards' titles (Bold 16 on 20, white). Its text: a client's story (Medium 12 on 24, 13
      between paragraphs, story.css). The line the copy has in bold: the story's headline (Bold 12 on 21, white).
    - the fee: the name on the main page (Medium 26 on 32).
-   - Book a Call: Book a Time's card, its line, glow and button; the email in white on a 0.8 white line.
-   - View My Case Studies: a card with the main page's card title and chevron.
+   - Book a Call: Book a Time's card, its line, glow and button; the email line under the card, in white on a 0.8
+     white line.
+   - View My Case Studies: a white underlined link in the middle of the page (Patrick's Affinity design 11-12-26).
    - a rule in the copy between two sections of text: the cards' own line and glow, the column's width.
    - the footer: Case Studies' (64 from the last card's line to the copyright's baseline).
    New here, in no locked page: the list (a 3.5 dot in the chevron's gold, each line hung 16 in, 10 between lines) and
@@ -22,13 +23,16 @@
 }
 
 /* ------------------------------------------------------------ the heading on its band */
-/* the band is this box (the other pages paint theirs 214.289 tall on the page itself), full width. Its grey is the
-   other pages' #919191 but at 12%, not their 3.367% (Patrick 11-12-26: "on my phone screen I can't see them"): it
-   paints #111111 on the black page, where 3.367% painted #050505. Book a Call and Case Studies still have his 3.367%. */
-.o-top { background: rgba(145, 145, 145, .12); padding-bottom: 29.961px; }
-/* two lines, the offer's name over "with Jay Black": 219 holds "In-Person Intensive" (205.11 wide) and is too narrow
-   for "Private Coaching with" (233.75), so Chrome and Safari both break before "with" (measured in both) */
-.a-offer .a-title { max-width: 219px; }
+/* the band is this box (the other pages paint theirs 214.289 tall on the page itself), full width, #919191 at 12%
+   (Patrick 11-12-26: "on my phone screen I can't see them"; Book a Call and Case Studies have the same since that
+   evening). It paints #111111 on the black page. It ends where it did before the title's lines moved apart: in
+   Patrick's Affinity design the title's second line and the paragraphs moved down 3 and the band did not, so it ends
+   26.961 under the second paragraph (29.961 until then, Book a Call's). */
+.o-top { background: rgba(145, 145, 145, .12); padding-bottom: 26.961px; }
+/* two lines, "<offer> with" over "Jay Black" (build.py breaks the line), 3 further apart than a single title's lines
+   (Patrick's Affinity design 11-12-26: "I increased the spacing ... by about 3 points"; measured 3.07 on the word
+   Black). The first line stays where it was: half the extra leading is taken back above it and below the second. */
+.a-offer .a-title { line-height: 27px; margin-top: -1.5px; margin-bottom: -1.5px; }
 
 /* ------------------------------------------------------------ the sections */
 .a390 .o-main { padding-top: 54px; }
@@ -58,16 +62,25 @@
   border: var(--hair) solid rgba(244, 226, 184, var(--hair-a)); clip-path: inset(-2px 3px 4px 3px); }
 
 /* ------------------------------------------------------------ Book a Call: Book a Time's card, as tall as its words */
-.o-book { height: auto; margin-top: 40px; padding-right: var(--b-pad-left); padding-bottom: 24px; }
-/* the button in the card's middle, its capitals centred (the tracking leaves .12em after the last letter) */
-.o-book .a-btn { max-width: 100%; margin: var(--b-btn) auto 0; padding-left: .12em; text-align: center; }
-.a-box-text.o-mail { margin-top: 22px; }
-.o-mail a { color: #fff; white-space: nowrap; text-decoration: underline; text-decoration-thickness: .8px; text-underline-offset: 4px; }
-.o-mail a:focus-visible { outline: 1px solid var(--between); outline-offset: 4px; }
+/* Patrick's Affinity design 11-12-26: the button 38.75 tall (43.627 until then) about the same middle, 28 under it to
+   the card's line */
+.o-book { height: auto; margin-top: 40px; padding-right: var(--b-pad-left); padding-bottom: 28px; }
+/* the button in the card's middle, its words centred (the tracking leaves .12em after the last letter) */
+.o-book .a-btn { max-width: 100%; height: 38.75px; margin: calc(var(--b-btn) + 2.4385px) auto 0;
+  padding: calc(var(--b-btn-pad) - 2.4385px) 0 0 .12em; text-align: center; }
 
-/* ------------------------------------------------------------ View My Case Studies: a card, its title and the chevron */
-.o-next { --glow-a: .897; --glow-blur: 2.614px; height: 56px; margin-top: 22.476px; padding: 18px 0 0 var(--b-pad-left); }
-.o-next .a-card-title { letter-spacing: .005em; word-spacing: .0069em; }
-.a-offer .chev { right: 13.132px; }
+/* ------------------------------------------------------------ the email line, under the card */
+/* the card's text (SemiBold 12 on 17, its grey), at the column's edge like the sections' text; the address in white
+   on a 0.8 white line 9 under the words' baseline, as in Patrick's design */
+.o-mail { margin: 21px 0 0 .776px; font: 600 12px/17px var(--mont); color: var(--ink-70); }
+.o-mail a, .o-next a { color: #fff; text-decoration: underline; text-decoration-thickness: .8px; text-underline-offset: 7.7px; }
+.o-next a { text-underline-offset: 7.1px; }
+.o-mail a { white-space: nowrap; }
+.o-mail a:focus-visible, .o-next a:focus-visible { outline: 1px solid var(--between); outline-offset: 4px; }
 
-.a-offer .foot { margin-top: 52.856px; padding: 0 0 18.589px; }
+/* ------------------------------------------------------------ View My Case Studies: a white underlined link, centred */
+.o-next { margin-top: 58.8px; text-align: center; font: 700 15px/20px var(--mont); letter-spacing: .005em; word-spacing: .0069em; }
+.o-next a { position: relative; }
+.o-next a::after { content: ""; position: absolute; inset: -12px -10px; }   /* a finger-sized place to tap, the layout unchanged */
+
+.a-offer .foot { margin-top: 51.98px; padding: 0 0 18.589px; }
