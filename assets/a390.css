@@ -209,6 +209,93 @@
 .a-item[data-case="james"] .chev { right: calc(var(--c-chev) - 3.849px); }
 .a-cases .foot { margin-top: var(--c-foot); padding: 0 0 var(--c-foot-bottom); }
 
+/* ------------------------------------------------------------ every page on a phone: the story pages' margins */
+/* Patrick 11-12-26 evening: "take the spacing from the individual case study pages ... and that's where the cards should
+   start". On a phone the column is the phone's own width less the story page's margins (story.css: 26.622 left, 28.378
+   right), so the back arrow, the headings, the paragraphs and the cards start where a story's words do, on every page
+   (the main page, Book a Call, Case Studies and the two offer pages). Until then the column stopped at 390 and sat in
+   the middle: on his 430 iPhone everything started 46.5 in and a story 26.6 in, which the 390 preview could not show.
+   The main page's photo, name and line stay in the page's middle (the hero runs 1.756 further right, the difference
+   between the two margins). */
+@media (max-width: 767.98px) {
+  .a390 .a-wrap { max-width: none; padding: 0 28.3782px 0 26.6218px; }
+  .a390 .bar { max-width: none; }
+  .a-hub .a-hero { margin-right: -1.7564px; }
+}
+/* each heading, its paragraphs and the labels start exactly where a story's words do (his files had them .776 in and
+   .344 out); Book a Call's second paragraph keeps its own 1.208 */
+.a390 .a-title, .a390 .a-intro, .a-cases .a-tag, .a-hub .a-group .a-label { margin-left: 0; }
+.a-book .a-intro + .a-intro { margin-left: var(--b-intro2-x); }
+/* Book a Call's two cards as wide as Case Studies' (Patrick: "update the book a call cards to the same width as the
+   case studies cards"), the button kept in the card's middle, its size and words unchanged */
+.a-book .a-box { padding-right: var(--b-pad-left); }
+.a-book .a-btn { margin-left: auto; margin-right: auto; }
+/* Book a Call and Case Studies: the band is his 214.289 unless the heading's paragraphs run longer (on a narrow phone,
+   or with the words bigger), then it ends 29.961 under the last, as on the offer pages (at 320 Book a Call's ran to 13
+   from its end). The page paints the band's first 54, down to the heading; the heading paints the rest, full width (a
+   shadow round it, clipped to its height: a shadow never widens the page). On phones only: a desktop browser keeps a
+   strip for its scrollbar that the page's own background paints and a shadow does not, and there the column is 390
+   wide and the words fit his band. */
+@media (max-width: 767.98px) {
+  .a-book, .a-cases { background-size: 100% 54px; }
+  .a-book .a-head, .a-cases .a-head { position: relative; isolation: isolate; }
+  .a-book .a-head::before, .a-cases .a-head::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0;
+    height: max(calc(214.289px - 54px), calc(100% + 29.961px)); background: rgba(145, 145, 145, .12);
+    box-shadow: 0 0 0 100vmax rgba(145, 145, 145, .12); clip-path: inset(0 -100vmax); }
+}
+/* a case's card is his 153.733 unless its headline runs longer (James's ran 3 out of it at 320), 20.734 under it */
+.a-cases .a-case { height: auto; min-height: 153.733px; padding-bottom: 20.734px; }
+
+/* The main page's cards: inside each, Case Studies' room (Patrick 11-12-26 evening: "the same as what's on case
+   studies ... whatever that spacing is between those names and the top of the box, apply that to the top and
+   bottom"): the words 12.124 in from the card's line, as a case's name (his file had 7.314, and Private Coaching and
+   In-Person Intensive 2.362 and 3.589 less), 24.25 from the top line to the title's capitals and from the last line's
+   baseline to the bottom line, measured on painted pixels (Case Studies: 24.0 to 24.25 to the name's capitals). The
+   chevron where Case Studies' is, 22.218 in from the right line and in the card's middle ("the arrows aren't in the
+   same position as the case studies page"; his file had 13.132, In-Person Intensive's 3.346 high). The card is as tall
+   as its words; the text wraps where his does (294, 266) unless the chevron is nearer, then 4 short of it. */
+.a-hub .a-card, .a-hub .a-card[data-card] { --cpl: 12.124px; --cpt: 22.185px; --cr: 22.218px; --cy: 0px; height: auto; padding-bottom: 19.19px; }
+.a-hub .a-card-text { max-width: min(var(--ctw, var(--h-text-w)), calc(100% - var(--ctx) - var(--cr) - 15.03px)); }
+
+/* ------------------------------------------------------------ every word 2 px bigger: html.t2 */
+/* Patrick 11-12-26 evening: "test everything 2 sizes bigger, and then obviously adjust the cards accordingly. Don't
+   change the CTA buttons or the CTA text". On while the review page v/phone.html has its "2 px bigger" button on: it
+   puts the class t2 on each page it shows. Opened alone, a page is his sizes until he picks. Every word but the
+   footer's and the buttons' is 2 px bigger, each line height the old one's proportion, rounded to a whole pixel (WebKit
+   drops a fraction: story.css). The story pages' sizes are in story.css, the offer pages' in offer.css. */
+.t2 .a390 .a-title { font-size: 22px; line-height: 26px; }
+.t2 .a390 .a-intro { font-size: 14px; line-height: 20px; }
+/* the main page: name 28, the line under it 15 (his hand-set middle, the box from 109.166 left of centre and the first
+   line hanging 17.719 out of it, scaled by 15/13 so it still breaks after "want"), labels 14, card titles 18, card text
+   13 as wide as the card lets it; the same 24.25 of room for the bigger type */
+.t2 .a-hub .a-name { font-size: 28px; line-height: 34px; }
+.t2 .a-hub .a-line { font-size: 15px; line-height: 25px; padding-left: calc(50% - 125.961px); }
+.t2 .a-hub .a-line::before { margin-left: -20.445px; }
+.t2 .a-hub .a-label { font-size: 14px; line-height: 16px; }
+.t2 .a-hub .a-card-title { font-size: 18px; line-height: 23px; }
+.t2 .a-hub .a-card-text { font-size: 13px; line-height: 21px; max-width: calc(100% - var(--ctx) - var(--cr) - 15.03px); }
+.t2 .a-hub .a-card, .t2 .a-hub .a-card[data-card] { --cpt: 21.375px; padding-bottom: 18.41px; }
+/* the words Patrick moved down a line at this size ("the", "me", "of", "the"), each tied to the next (build.py
+   KEEP_TOGETHER) */
+.t2 .kt { white-space: nowrap; }
+/* Book a Call: the opening paragraph as wide in proportion (300 at 12), the cards' titles 18 and text 14, the address
+   14 with its line as long in proportion and as far under it, each card as tall as its words with the same 35.31
+   under Book a Time's button, both the height of the taller */
+.t2 .a-book .a-intro { max-width: 350px; }
+.t2 .a-box-title { font-size: 18px; line-height: 23px; }
+.t2 .a-box-text { font-size: 14px; line-height: 20px; }
+.t2 .a-book .a-box { height: auto; min-height: 175.188px; padding-bottom: 35.31px; }
+.t2 .a-email { font-size: 14px; line-height: 20px; --b-under: 26.65px; }
+.t2 .a-email::after { left: -1.304px; width: 185.56px; }
+/* Case Studies: labels 14, names 18, roles 13, headlines 14 as wide as the card lets them, each card as tall as its
+   words with 20.734 under the longest headline, all three the same height while none runs past three lines */
+.t2 .a-cases .a-tag { font-size: 14px; line-height: 16px; }
+.t2 .a-cases .a-case-name { font-size: 18px; line-height: 23px; }
+.t2 .a-cases .a-case-role { font-size: 13px; line-height: 18px; }
+.t2 .a-cases .a-case-title { font-size: 14px; line-height: 25px; max-width: calc(100% - 1.302px - var(--c-chev) - 15.03px); }
+.t2 .a-cases .a-case {
+  min-height: calc(var(--c-pad-top) + 23px + var(--c-role) + 18px + var(--c-title) + 3 * 25px + 20.734px); }
+
 /* ------------------------------------------------------------ phones narrower than the design's 390 */
 /* the cards shrink but the text would not, and run under the chevron: below 390 the text stops 4 px short of it (the
    chevron is 11.029 wide). At 390 and up nothing changes, so the wraps stay his. */

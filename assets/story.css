@@ -40,3 +40,11 @@
 .story-page .foot-copy { font: 600 10px/15px "Montserrat", sans-serif; color: var(--ink-3); }
 .story-page .foot-legal { margin-top: 1.872px; font: 600 11px/16px "Montserrat", sans-serif; color: #fff; }
 .story-page .foot-legal .sep { margin: 0; color: inherit; }
+
+/* every word 2 px bigger but the footer's, while the review page's "2 px bigger" button is on (html.t2, a390.css says
+   when): label 14, name 18, role 13, headline 14 (as wide in proportion: 350), the story 14 on 28 */
+.t2 .s-label { font-size: 14px; line-height: 16px; }
+.t2 .s-name { font-size: 18px; line-height: 23px; }
+.t2 .s-role { font-size: 13px; line-height: 18px; }
+.t2 .s-title { font-size: 14px; line-height: 25px; max-width: 350px; }
+.t2 .s-body p { font-size: 14px; line-height: 28px; }

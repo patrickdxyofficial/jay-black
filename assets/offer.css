@@ -36,7 +36,7 @@
 
 /* ------------------------------------------------------------ the sections */
 .a390 .o-main { padding-top: 54px; }
-.o-sec { padding-left: .776px; }   /* the text starts where the heading's does */
+.o-sec { padding-left: 0; }   /* the text starts where the heading's does, on a story's margin (a390.css) */
 .o-h { font: 700 16px/20px var(--mont); letter-spacing: .005em; word-spacing: .0069em; color: #fff; }
 .o-sec p, .o-list li { font: 500 12px/24px var(--mont); color: var(--ink-2); }
 .o-h + p, .o-h + .o-list { margin-top: 12px; }
@@ -68,11 +68,14 @@
 /* the button in the card's middle, its words centred (the tracking leaves .12em after the last letter) */
 .o-book .a-btn { max-width: 100%; height: 38.75px; margin: calc(var(--b-btn) + 2.4385px) auto 0;
   padding: calc(var(--b-btn-pad) - 2.4385px) 0 0 .12em; text-align: center; }
+/* the card's paragraph at 11, the size of a case's role under its name (Patrick 11-12-26: "drop it to 11"; it was Book
+   a Time's 12), 11 on 16 keeping its line spacing in proportion; 13 on 18 when the words are 2 px bigger */
+.o-book .a-box-text { font-size: 11px; line-height: 16px; }
 
 /* ------------------------------------------------------------ the email line, under the card */
 /* the card's text (SemiBold 12 on 17, its grey), at the column's edge like the sections' text; the address in white
    on a 0.8 white line 9 under the words' baseline, as in Patrick's design */
-.o-mail { margin: 21px 0 0 .776px; font: 600 12px/17px var(--mont); color: var(--ink-70); }
+.o-mail { margin: 21px 0 0 0; font: 600 12px/17px var(--mont); color: var(--ink-70); }
 .o-mail a, .o-next a { color: #fff; text-decoration: underline; text-decoration-thickness: .8px; text-underline-offset: 7.7px; }
 .o-next a { text-underline-offset: 7.1px; }
 .o-mail a { white-space: nowrap; }
@@ -84,3 +87,19 @@
 .o-next a::after { content: ""; position: absolute; inset: -12px -10px; }   /* a finger-sized place to tap, the layout unchanged */
 
 .a-offer .foot { margin-top: 51.98px; padding: 0 0 18.589px; }
+
+/* ------------------------------------------------------------ every word 2 px bigger: html.t2 (a390.css says when) */
+/* the title 22 on 29, still 3 more than a single line's 26 with the first line where it was; section headings 18, the
+   text 14 on 28 with the list's dot on the first line's middle, the bold line 14, the fee 28, the card's text (a390.css)
+   and the email line 14 with its line as far under in proportion, View My Case Studies 17. The button is unchanged. */
+.t2 .a-offer .a-title { line-height: 29px; margin-top: -1.5px; margin-bottom: -1.5px; }
+.t2 .o-h { font-size: 18px; line-height: 23px; }
+.t2 .o-sec p, .t2 .o-list li { font-size: 14px; line-height: 28px; }
+.t2 .o-list li::before { top: 13.29px; }
+.t2 .o-sec .o-strong { font-size: 14px; line-height: 25px; }
+.t2 .o-sec .o-amount { font-size: 28px; line-height: 34px; }
+.t2 .o-book .a-box-text { font-size: 13px; line-height: 18px; }
+.t2 .o-mail { font-size: 14px; line-height: 20px; }
+.t2 .o-mail a { text-underline-offset: 9px; }
+.t2 .o-next { font-size: 17px; line-height: 23px; }
+.t2 .o-next a { text-underline-offset: 8px; }
