@@ -1,0 +1,197 @@
+/* The main page, Book a Call and Case Studies, built to Patrick's Affinity designs (11-12-26), in
+   ECOSYSTEM/1 - THE QUANTUM WORLD/1 - DESIGN SOURCES/2 - WEBSITE/Jay Black Website/Pages 390/:
+     01 Main page/01 Main page - 390.pdf, 02 Book a Call/02 Book a Call - 390.pdf, and the Case Studies design, which
+     he saved as 03 Case Studies/02 Book a Call - 390.pdf.
+   Every number here is measured from those exports at 390 wide (one PDF point is one CSS px): the text positions are
+   the PDF's glyph origins, and the vertical spacing puts every baseline on the design's baseline. The values marked
+   "fitted" are set by measuring the page in Chrome as an iPhone and solving for the design's positions.
+   - Montserrat Medium 500, SemiBold 600 and Bold 700 (the static cuts of the variable font Affinity used). The case
+     study labels are Montserrat Medium like the main page's labels (Patrick 11-12-26; his export has them in Tenor
+     Sans). Colours read straight off the exports (RGB this time).
+   - Letter spacing measured against Chrome's own layout of the same words: .005em on the headings, the names and the
+     headlines, .02em on the labels, .12em on the button, none on the rest. Affinity joins "fi" even in spaced text,
+     so the case headline asks for it ("liga" 1; Chrome and Safari drop it in spaced text otherwise). Patrick's own
+     kerning in three words is copied by build.py (HAND_KERN): .k-ff and .k-fi below.
+   - Exactly as Patrick placed it (Patrick 11-12-26: "make them the exact same"), even where two copies of a thing
+     differ: each main page card has its own height, text offsets and chevron (In-Person Intensive's chevron sits 3.35
+     above the middle), Mark's headline is SemiBold and James's Bold, James's chevron 3.85 further right, the tagline's
+     and the footer's lines where his are (off centre by up to 9.7). Sean's card is not in the design: it follows Mark's.
+   - Two changes Patrick asked for after (11-12-26): the gap between Private Coaching and In-Person Intensive doubled
+     (14.314 line to line), and the footer 64 below the last card on the main page and Case Studies (his designs: 27).
+   - Lines are drawn as shadows, so they sit exactly where the design's 0.3 strokes do (a 0.3px border is rounded to a
+     whole screen pixel and moves what follows it). Every line height is a whole pixel (WebKit drops a fraction). */
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Bold.ttf) format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tenor Sans"; src: url(fonts/TenorSans-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+
+.a390 {
+  --ink: #f2eee6;
+  --ink-78: rgba(242, 238, 230, .7804);   /* the line under the name, the lines under a heading */
+  --ink-74: rgba(242, 238, 230, .7412);   /* the main page's card text */
+  --ink-70: rgba(242, 238, 230, .702);    /* Book a Call's card text, a client's role */
+  --ink-56: rgba(242, 238, 230, .5608);   /* the copyright line */
+  --stroke: #f4e2b8;                      /* the 0.3 line round the photo and every card */
+  --chev: #e0c48f;
+  --between: #e0cca8;                     /* the labels */
+  --champagne: #bc973f;                   /* the button, and the glow round the cards */
+  --mont: "Montserrat", sans-serif;
+}
+.a390 * { text-wrap: wrap; font-synthesis: none; }
+.k-ff { letter-spacing: -.03em; margin-right: -.008em; }   /* "suffering": each f 30 units closer to the next letter, as in his
+   file; the margin puts back the font's own f-e kern (-8), which a span's edge drops */
+.k-fi { margin-right: -.123em; }    /* "confidential.": the d 1.476 closer to the fi, as in his file */
+.a390 .a-wrap { width: 100%; max-width: 390px; margin: 0 auto; padding: 0 26.472px; }
+.a390 .bar { max-width: 390px; }
+/* the back arrow in one solid grey (#A9A7A1, as the design's): see-through grey would paint the tip twice */
+.a390 .bar-back { color: #a9a7a1; }
+
+/* The 0.3 line round a card (the box is the line's outer edge, so the line runs .15 either side of the design's path) and
+   the champagne glow along it. The glow in the exports is an image of a blurred line: a bell curve centred on the line,
+   the same inside and out, peak .165 and sigma 1.17 px on the main page, .136 and 2.63 px on Book a Call and Case Studies
+   (fitted to the painted pixels). Drawn here the same way, a 1px ring on the line blurred by that sigma less the ring's own
+   width (filter: blur takes the sigma), its colour set so the peak comes out as the design's; the line is drawn over it,
+   as in the design. */
+.a-card, .a-box, .a-case { position: relative; display: block; isolation: isolate; transition: transform .35s var(--ease); }
+.a-card::before, .a-box::before, .a-case::before { content: ""; position: absolute; inset: .65px; z-index: -1; pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(188, 151, 63, var(--glow-a)); filter: blur(var(--glow-blur)); }
+.a-card::after, .a-box::after, .a-case::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 .3px var(--stroke); }
+.a-card { --glow-a: .484; --glow-blur: 1.134px; }
+.a-box, .a-case { --glow-a: .897; --glow-blur: 2.614px; }
+.chev { position: absolute; top: 50%; transform: translateY(-50%); color: var(--chev); transition: transform .35s var(--ease); }
+@media (hover: hover) {
+  .a-card:hover .chev, .a-case:hover .chev { transform: translate(3px, -50%); }
+}
+.a-card:active, .a-case:active, .a-btn:active { transform: scale(.985); }
+.a-card:focus-visible, .a-case:focus-visible, .a-btn:focus-visible, .a-email:focus-visible { outline: 1px solid var(--between); outline-offset: 4px; }
+
+/* ------------------------------------------------------------ the main page (01 Main page - 390.pdf, 875 tall) */
+.a-hub {
+  --h-name: 18.866px; --h-line: 10.684px; --h-group1: 29.973px; --h-label: 9.836px; --h-pad-top: 9.375px; --h-text: 4.442px;
+  --h-group: 22.586px; --h-foot: 52.853px; --h-foot-bottom: 13.861px;   /* fitted; --h-foot: 64 from the last card's line to the copyright's baseline (Patrick 11-12-26, was his 27.15) */
+  --h-pad-left: 7.314px; --h-chev: 13.132px; --h-text-w: 294px;  /* fitted */
+  --h-name-x: .204px; --h-line2-x: 109.166px; --h-line-hang: 17.719px; --f-copy: 106.006px; --f-legal: 127.159px;   /* fitted */
+}
+.a-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 39.058px; }
+.a-photo { position: relative; width: 124.877px; height: 124.877px; border-radius: 50%; }
+.a-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.a-photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: 0 0 0 .15px var(--stroke), inset 0 0 0 .15px var(--stroke); }
+.a-name { position: relative; left: var(--h-name-x); margin-top: var(--h-name); font: 500 26px/32px var(--mont); letter-spacing: .005em; word-spacing: .0066em; color: var(--ink); }
+/* the line under the name: his two lines are not centred (68.115 and 85.834 from the left, the second 1.7 left of centre),
+   and Safari centres a line up to 0.6 px away from Chrome, so each line is set from the left, measured from the page's
+   middle: the box starts where his second line does and the first line hangs out 17.719 to the left of it */
+.a-line { align-self: stretch; margin-top: var(--h-line); padding-left: calc(50% - var(--h-line2-x)); text-align: left;
+  font: 600 13px/22px var(--mont); color: var(--ink-78); }
+.a-line::before { content: ""; margin-left: calc(0px - var(--h-line-hang)); }
+.a-group { margin-top: var(--h-group1); }
+.a-group + .a-group { margin-top: var(--h-group); }
+.a-label { margin: 0 0 var(--h-label) -0.344px; font: 500 12px/14px var(--mont); letter-spacing: .02em; word-spacing: .0175em; color: var(--between); }
+.a-card { --ch: 97.132px; --cpt: var(--h-pad-top); --cpl: var(--h-pad-left); --ctg: var(--h-text); --ctx: .405px; --cr: var(--h-chev); --cy: 0px; --cdx: 0px;
+  box-sizing: border-box; height: var(--ch); left: var(--cdx); padding: var(--cpt) 0 0 var(--cpl); }
+.a-card + .a-card { margin-top: 14.028px; }   /* 14.314 line to line: double his 7.157 (Patrick 11-12-26) */
+.a-card-title { display: block; font: 700 16px/20px var(--mont); color: #fff; }
+.a-card-text { display: block; margin: var(--ctg) 0 0 var(--ctx); max-width: var(--ctw, var(--h-text-w)); font: 600 11px/18px var(--mont); color: var(--ink-74); }
+/* each card where Patrick put it, against Book a Call's: line height 99.323 / 95.998 / 96.832 against 96.832, the
+   title 1.22 / 0.723 / 0 lower and 2.362 / 3.589 / 0.008 further left, the text 0.908 lower / 1.92 higher / level */
+.a-card[data-card="private-coaching"] { --ch: 99.623px; --cpt: calc(var(--h-pad-top) + 1.22px); --cpl: calc(var(--h-pad-left) - 2.362px);
+  --ctg: calc(var(--h-text) + .908px); --ctx: 1.383px; --cr: calc(var(--h-chev) - .642px); }
+.a-card[data-card="in-person-intensive"] { --ch: 96.298px; --cpt: calc(var(--h-pad-top) + .723px); --cpl: calc(var(--h-pad-left) - 3.589px);
+  --ctg: calc(var(--h-text) - 1.92px); --ctx: .771px; --cr: calc(var(--h-chev) - .621px); --cy: -3.346px; }
+.a-card[data-card="view-my-case-studies"] { --cdx: -.009px; --cpl: calc(var(--h-pad-left) + .001px); --ctx: .404px; --cr: calc(var(--h-chev) - .651px); }
+.a-group:has([data-card="private-coaching"]) .a-label { margin: 0 0 calc(var(--h-label) - .57px) -0.247px; }
+.a-group:has([data-card="view-my-case-studies"]) .a-label { margin-left: -0.352px; }
+/* the card text wraps where the design's does: Book a Call, Private Coaching and In-Person Intensive at any width from
+   292.23 to 296.19 (294), View My Case Studies only from 260.98 to 272.44 (266: his frame there is narrower, "faced," ends
+   its first line) */
+.a-card[data-card="view-my-case-studies"] { --ctw: 266px; }
+.a-hub .chev { right: var(--cr); margin-top: var(--cy); }
+.a-hub .foot { margin-top: var(--h-foot); padding: 0 0 var(--h-foot-bottom); }
+
+/* ------------------------------------------------------------ Book a Call and Case Studies: the heading */
+/* the band behind the heading: #919191 at 3.367%, 214.289 tall, full width */
+.a-book, .a-cases { background: linear-gradient(rgba(145, 145, 145, .03367), rgba(145, 145, 145, .03367)) 0 0 / 100% 214.289px no-repeat, #000; }
+.a-book, .a-cases {
+  --p-head: 16.192px; --p-intro: 14px; --p-intro2: 8.15px;   /* fitted */
+  --f-copy: 121.682px; --f-legal: 136.887px;   /* fitted */
+}
+.a-head { padding-top: var(--p-head); }
+.a-title { margin-left: .776px; font: 700 20px/24px var(--mont); letter-spacing: .005em; word-spacing: .0069em; color: #fff; }
+.a-intro { margin: var(--p-intro) 0 0 .776px; font: 600 12px/17px var(--mont); color: var(--ink-78); }
+.a-intro + .a-intro { margin-top: var(--p-intro2); }
+.a-book .a-intro { max-width: 300px; }   /* breaks after "conversation" as the design does */
+/* his first paragraph's second line starts 1.104 right of its first; the second paragraph 1.208 right of the heading */
+.a-book .a-intro:first-of-type { padding-left: var(--b-hang); }
+.a-book .a-intro:first-of-type::before { content: ""; margin-left: calc(0px - var(--b-hang)); }
+.a-book .a-intro + .a-intro { margin-left: calc(.776px + var(--b-intro2-x)); }
+.a-l2 { position: relative; top: -0.233px; }   /* his second line 16.767 under the first (build.py LEDE_LINE2) */
+
+/* ------------------------------------------------------------ Book a Call (02 Book a Call - 390.pdf, one 844 screen) */
+.a-book {
+  --b-time: 85.782px; --b-pad-top: 21.081px; --b-text: 6.857px; --b-btn: 25.312px; --b-btn-pad: 15.188px; --b-email: 20.373px; --b-email-text: 21.156px;
+  --b-under: 22.774px; --b-foot-bottom: 18.529px;   /* fitted */
+  --b-pad-left: 11.889px; --b-hang: 1.104px; --b-intro2-x: 1.208px;   /* fitted */
+}
+.a-box { height: 169.188px; padding: var(--b-pad-top) 0 0 var(--b-pad-left); }
+.a-time { margin-top: var(--b-time); }
+.a-mail { margin-top: 35.987px; }   /* 36.287 line to line */
+.a-box-title { font: 700 16px/20px var(--mont); letter-spacing: .005em; word-spacing: .0069em; color: #fff; }
+.a-box-text { margin: var(--b-text) 0 0 .91px; font: 600 12px/17px var(--mont); color: var(--ink-70); }
+/* View Availability: champagne fill, 8.662 corners, no line, Montserrat SemiBold 11 in black, tracked .12em. The words
+   start where the design's do, 54.939 in from the button's edge (centred on the page there): set from the left, not
+   centred, because Safari and Chrome centre tracked words 0.9 px apart */
+.a-btn { display: block; width: 223.435px; height: 43.627px; margin: var(--b-btn) 0 0 calc(56.811px - var(--b-pad-left));
+  padding: var(--b-btn-pad) 0 0 54.939px; border-radius: 8.662px; background: var(--champagne);
+  font: 600 11px/14px var(--mont); letter-spacing: .12em; color: #000; text-align: left; white-space: nowrap;
+  transition: background-color .3s var(--ease), transform .35s var(--ease); }
+@media (hover: hover) { .a-btn:hover { background: #c9a552; } }
+/* the email in white on a 0.8 white line, the line from 1.118 left of the first letter, 159.051 long. A block, so its
+   line is its own 17px and not the line of the box's default font */
+.a-email { position: relative; display: block; width: max-content; margin: var(--b-email) 0 0 2.066px; font: 600 12px/17px var(--mont); color: #fff; }
+.a-email::after { content: ""; position: absolute; left: -1.118px; top: var(--b-under); width: 159.051px; height: .8px; background: #fff; }
+.a-email + .a-box-text { margin: var(--b-email-text) 0 0 -0.185px; color: rgba(242, 238, 230, .7216); }   /* 184 of 255 here, 179 above */
+.a-book .foot { margin-top: 24px; padding: 0 0 var(--b-foot-bottom); }
+
+/* ------------------------------------------------------------ Case Studies (the cards, each opening its story) */
+.a-cases {
+  --c-list: 125.63px; --c-tag: 12.734px; --c-pad-top: 20.358px; --c-role: 8.857px; --c-title: 5.806px; --c-item: 22.476px; --c-foot: 52.856px;
+  --c-foot-bottom: 18.589px;   /* fitted */
+  --c-pad-left: 12.124px; --c-chev: 22.218px;   /* fitted */
+}
+.a-cases .a-intro { max-width: none; }
+.a-list { display: block; margin-top: var(--c-list); }
+.a-item + .a-item { margin-top: var(--c-item); }
+.a-tag { margin: 0 0 var(--c-tag) -0.344px; font: 500 12px/14px var(--mont); letter-spacing: .02em; word-spacing: .0175em; color: var(--between); }
+.a-case { height: 153.733px; padding: var(--c-pad-top) 0 0 var(--c-pad-left); }
+.a-case-name { display: block; font: 700 16px/20px var(--mont); letter-spacing: .005em; word-spacing: .0069em; color: #fff; }
+.a-case-role { display: block; margin: var(--c-role) 0 0 .91px; font: 600 11px/15px var(--mont); color: var(--ink-70); }
+/* 293 wide: Mark's breaks after "financial" from 289.77 to 296.94 (his frame), James's and Sean's break where his do */
+.a-case-title { display: block; margin: var(--c-title) 0 0 1.302px; max-width: 293px; font: 600 12px/21px var(--mont);
+  letter-spacing: .005em; word-spacing: .0072em; color: #fff; }
+.a-case-title { font-feature-settings: "liga" 1; }   /* "financial" with the joined fi, as in his file */
+.a-item[data-case="james"] .a-case-title { font-weight: 700; }   /* Bold on James's card in his file, SemiBold on Mark's */
+.a-cases .chev { right: var(--c-chev); }
+.a-item[data-case="james"] .chev { right: calc(var(--c-chev) - 3.849px); }
+.a-cases .foot { margin-top: var(--c-foot); padding: 0 0 var(--c-foot-bottom); }
+
+/* ------------------------------------------------------------ phones narrower than the design's 390 */
+/* the cards shrink but the text would not, and run under the chevron: below 390 the text stops 4 px short of it (the
+   chevron is 11.029 wide). At 390 and up nothing changes, so the wraps stay his. */
+@media (max-width: 389.98px) {
+  .a-card-text { max-width: min(var(--ctw, var(--h-text-w)), calc(100% - var(--ctx) - var(--cr) - 15.03px)); }
+  .a-case-title { max-width: min(293px, calc(100% - 1.302px - var(--c-chev) - 15.03px)); }
+}
+
+/* ------------------------------------------------------------ the footer */
+/* each line where his is, measured from the page's middle (main page 106.006 and 127.159 left of it, Book a Call and
+   Case Studies 121.682 and 136.887), set from the left so Safari and Chrome agree */
+.a390 .foot { text-align: left; }
+.a390 .foot-copy { padding-left: calc(50% - var(--f-copy)); }
+.a390 .foot-legal { padding-left: calc(50% - var(--f-legal)); }
+.a390 .foot-copy { font: 600 10px/15px var(--mont); color: var(--ink-56); }
+.a390 .foot-legal { margin-top: 1.872px; font: 600 11px/16px var(--mont); color: #fff; }
+.a390 .foot-legal .sep { margin: 0; color: inherit; letter-spacing: -.012px; }
+/* the spaces and bars between the links: each lands 0.012 wide of his at the edge of a link (layout rounds there) */
+.a390 .foot-legal { word-spacing: -.012px; }
+.a390 .foot-legal a { word-spacing: 0; }

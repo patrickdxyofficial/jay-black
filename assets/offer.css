@@ -1,0 +1,66 @@
+/* Private Coaching and In-Person Intensive (build.py build_offer), on top of a390.css. Patrick 11-12-26: "update them
+   to match the other pages which we have locked in". There is no Affinity design of these two pages yet, so no number
+   here is measured from an export of them: every piece is a piece of a locked page, at that page's own numbers.
+   - the band, the back arrow, the heading and its two opening paragraphs: Book a Call's (a390.css), 14 from the heading
+     to the first and 8.15 between the two (Patrick 11-12-26: the one paragraph split in two, "move the grey background
+     down accordingly"). The band ends 29.961 under the second paragraph, as it does on Book a Call, so it grows with
+     the words.
+   - a section's heading: the cards' titles (Bold 16 on 20, white). Its text: a client's story (Medium 12 on 24, 13
+     between paragraphs, story.css). The line the copy has in bold: the story's headline (Bold 12 on 21, white).
+   - the fee: the name on the main page (Medium 26 on 32).
+   - Book a Call: Book a Time's card, its line, glow and champagne button; the email in white on a 0.8 white line.
+   - View My Case Studies: a card with the main page's card title and chevron.
+   - a rule in the copy between two sections of text: the cards' own 0.3 line and glow, the column's width.
+   - the footer: Case Studies' (64 from the last card's line to the copyright's baseline).
+   New here, in no locked page: the list (a 3.5 dot in the chevron's gold, each line hung 16 in, 10 between lines) and
+   the gaps between the pieces, taken from the locked pages (54 under the band as on Book a Call and Case Studies, 40
+   either side of a rule as round a story's gold rule, 22.476 between the two cards as between two case studies). */
+.a-offer {
+  --p-head: 16.192px; --p-intro: 14px; --p-intro2: 8.15px;   /* the heading and its two paragraphs: Book a Call's */
+  --b-pad-top: 21.081px; --b-pad-left: 11.889px; --b-text: 6.857px; --b-btn: 25.312px; --b-btn-pad: 15.188px;   /* the card: Book a Time's */
+  --f-copy: 121.682px; --f-legal: 136.887px;   /* the footer: Book a Call's and Case Studies' */
+}
+
+/* ------------------------------------------------------------ the heading on its band */
+/* the band is this box (the other pages paint theirs 214.289 tall on the page itself): #919191 at 3.367%, full width */
+.o-top { background: rgba(145, 145, 145, .03367); padding-bottom: 29.961px; }
+/* two lines, the offer's name over "with Jay Black": 219 holds "In-Person Intensive" (205.11 wide) and is too narrow
+   for "Private Coaching with" (233.75), so Chrome and Safari both break before "with" (measured in both) */
+.a-offer .a-title { max-width: 219px; }
+
+/* ------------------------------------------------------------ the sections */
+.a390 .o-main { padding-top: 54px; }
+.o-sec { padding-left: .776px; }   /* the text starts where the heading's does */
+.o-h { font: 700 16px/20px var(--mont); letter-spacing: .005em; word-spacing: .0069em; color: #fff; }
+.o-sec p, .o-list li { font: 500 12px/24px var(--mont); color: var(--ink-2); }
+.o-h + p, .o-h + .o-list { margin-top: 12px; }
+.o-sec p + p, .o-sec p + .o-list, .o-list + p { margin-top: 13px; }
+.o-list { list-style: none; }
+.o-list li { position: relative; padding-left: 16px; }
+.o-list li + li { margin-top: 10px; }
+.o-list li::before { content: ""; position: absolute; left: .5px; top: 11.15px; width: 3.5px; height: 3.5px; border-radius: 50%; background: var(--chev); }
+.o-sec .o-strong { margin-top: 24px; font: 700 12px/21px var(--mont); letter-spacing: .005em; word-spacing: .0072em; color: #fff; }
+.o-sec .o-amount { margin-top: 10px; font: 500 26px/32px var(--mont); letter-spacing: .005em; word-spacing: .0066em; color: var(--ink); }
+.o-sec .o-amount + p { margin-top: 14px; }
+
+/* a rule between two sections: the cards' 0.3 line with the same champagne glow (a 1px line blurred by the cards' sigma) */
+/* 40 above and below as padding: an empty box's two margins fold into one and the heading sat on the line */
+.o-line { position: relative; isolation: isolate; overflow: visible; height: 80px; border: 0; }
+.o-line::before { content: ""; position: absolute; left: 0; right: 0; top: 39.5px; height: 1px; z-index: -1;
+  background: rgba(188, 151, 63, .897); filter: blur(2.614px); }
+.o-line::after { content: ""; position: absolute; left: 0; right: 0; top: 40px; height: 0; box-shadow: 0 0 0 .15px var(--stroke); }
+
+/* ------------------------------------------------------------ Book a Call: Book a Time's card, as tall as its words */
+.o-book { height: auto; margin-top: 40px; padding-right: var(--b-pad-left); padding-bottom: 24px; }
+/* the button in the card's middle, its capitals centred (the tracking leaves .12em after the last letter) */
+.o-book .a-btn { max-width: 100%; margin: var(--b-btn) auto 0; padding-left: .12em; text-align: center; }
+.a-box-text.o-mail { margin-top: 22px; }
+.o-mail a { color: #fff; white-space: nowrap; text-decoration: underline; text-decoration-thickness: .8px; text-underline-offset: 4px; }
+.o-mail a:focus-visible { outline: 1px solid var(--between); outline-offset: 4px; }
+
+/* ------------------------------------------------------------ View My Case Studies: a card, its title and the chevron */
+.o-next { --glow-a: .897; --glow-blur: 2.614px; height: 56px; margin-top: 22.476px; padding: 18px 0 0 var(--b-pad-left); }
+.o-next .a-card-title { letter-spacing: .005em; word-spacing: .0069em; }
+.a-offer .chev { right: 13.132px; }
+
+.a-offer .foot { margin-top: 52.856px; padding: 0 0 18.589px; }

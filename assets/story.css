@@ -1,0 +1,42 @@
+/* A client's story on its own page (build.py build_story), built to Patrick's Affinity design of Mark's page,
+   "04 Case Study 001 - Mark - 390 FInal 1.pdf" (11-12-26). Every number below is measured from that export at 390 wide:
+   the text positions are the PDF's glyph origins, the vertical spacing puts each baseline on the design's baseline.
+   - Montserrat Medium 500 (the story), SemiBold 600 (the role, the footer), Bold 700 (the name, the headline), cut from
+     the variable font Affinity drew them from; the label in Tenor Sans, the site's label face.
+   - colours: the design was exported in CMYK (U.S. Web Coated SWOP); each value converts back to one of the site's RGB
+     colours (checked by converting the site's colours to that profile), so the page uses those. Pure white #FFFFFF is
+     Patrick's own choice for the name, the headline and the footer links.
+   - the story wraps at 335 wide (every one of its 58 lines breaks where the design's does at 334.75 to 335.15), the
+     headline at 300 (295.75 to 302.95); text-wrap: wrap, so Chrome breaks lines the way Affinity does.
+   - the headline's spaces are 0.086 px wider in the design than Chrome draws them at the same tracking (word-spacing). */
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Bold.ttf) format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+
+.story * { text-wrap: wrap; font-synthesis: none; }
+/* the back arrow in one solid grey, as in the design: the site's see-through grey paints its two strokes twice where they
+   meet, so the tip shows brighter (#DDD9D1 against #A9A7A1); gold on hover as on every page */
+.story-page .bar-back { color: #a9a7a1; }
+/* the column: the story's left edge where the design's is, 26.62 from the page's edge, and 335 wide at 390 */
+@media (max-width: 767.98px) { .story { padding: 0 28.3782px 0 26.6218px; } }
+.s-label { margin: 24.49px 0 0 -0.588px; font: 400 12px/14px var(--sans); letter-spacing: .02em; color: var(--between); }
+.s-name { margin: 33.3px 0 0 -1.315px; font: 700 16px/20px "Montserrat", sans-serif; letter-spacing: .005em; color: #fff; }
+.s-role { margin: 8.86px 0 0 -0.405px; font: 600 11px/15px "Montserrat", sans-serif; color: var(--ink-2); }
+.s-title { margin: 5.8px 0 0 -0.013px; max-width: 300px; font: 700 12px/21px "Montserrat", sans-serif; letter-spacing: .005em;
+  word-spacing: .0072em; color: #fff; }
+.s-rule { display: block; width: 64px; height: 2px; margin: 31.39px 0 0 0.077px; background: #cba763; }
+.s-body { margin-top: 40.99px; max-width: 560px; }
+.s-body p { font: 500 12px/24px "Montserrat", sans-serif; color: var(--ink-2); }
+.s-body p + p { margin-top: 13px; }
+
+/* the margins above: each baseline on the design's (label 89.49, name 140.79, role 165.65, headline 190.45 and 211.45,
+   rule top 248.84, story 307.83 then every 24, 13 more between paragraphs, copyright 2340.66, links 2358.53, page
+   2400 tall); the left margins put each text's first letter where the design's starts.
+   Every line height is a whole pixel: WebKit (Safari) drops a fraction (14.4 drew as 14), which moved everything under
+   it up to 1.3 px on an iPhone.
+   the footer: the copyright at 10, the links at 11 in white with plain " | " between them */
+/* the footer 64 below the story's last line (Patrick 11-12-26: "like a normal website"; his artboard had it 268.8 below, filling 2400) */
+.story-page .foot { margin-top: 45.014px; padding: 0 0 37.472px; text-align: center; }
+.story-page .foot-copy { font: 600 10px/15px "Montserrat", sans-serif; color: var(--ink-3); }
+.story-page .foot-legal { margin-top: 1.872px; font: 600 11px/16px "Montserrat", sans-serif; color: #fff; }
+.story-page .foot-legal .sep { margin: 0; color: inherit; }
