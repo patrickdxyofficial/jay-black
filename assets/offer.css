@@ -41,6 +41,9 @@
 .o-sec p, .o-list li { font: 500 12px/24px var(--mont); color: var(--ink-2); }
 .o-h + p, .o-h + .o-list { margin-top: 12px; }
 .o-sec p + p, .o-sec p + .o-list, .o-list + p { margin-top: 13px; }
+/* a sentence that leads into a list, 8 more than his 13 (Patrick 12-12-26: "little bit more spacing under this text
+   here"): its last line to the first bullet 45 (49 at 2 px bigger), against 34 (38) bullet to bullet */
+.o-sec p + .o-list { margin-top: 21px; }
 .o-list { list-style: none; }
 .o-list li { position: relative; padding-left: 16px; }
 .o-list li + li { margin-top: 10px; }
@@ -51,14 +54,17 @@
 
 /* a rule between two sections: the cards' line (one screen pixel, a390.css --hair) with the same champagne glow (a 1px
    line blurred by the cards' sigma) */
-/* 40 above and below as padding: an empty box's two margins fold into one and the heading sat on the line.
+/* The room round the line is the box's own height: an empty box's two margins fold into one and the heading sat on
+   the line. 96 tall with the line 45 down (Patrick 12-12-26: "Just a little more either side of each divider", then
+   "is there equal spacing on both sides"; it was 80 with the line at 40): from the last baseline above to the line
+   51 to 53, from the line to the next heading's capitals 54. 45 is a whole pixel, as 40 was, for the line below.
    The line is drawn as a box's is, a whole border (both engines put that on exactly one screen pixel), with only its
    top edge let through: a border on one side alone Safari smeared over two pixels at half strength (82 of 255 at 2x
    where a box's line paints 144). The box runs 3 past each end so its side lines fall outside the cut. */
-.o-line { position: relative; isolation: isolate; overflow: visible; height: 80px; border: 0; }
-.o-line::before { content: ""; position: absolute; left: 0; right: 0; top: 39.5px; height: 1px; z-index: -1;
+.o-line { position: relative; isolation: isolate; overflow: visible; height: 96px; border: 0; }
+.o-line::before { content: ""; position: absolute; left: 0; right: 0; top: 44.5px; height: 1px; z-index: -1;
   background: rgba(188, 151, 63, .897); filter: blur(2.614px); }
-.o-line::after { content: ""; position: absolute; left: -3px; right: -3px; top: 40px; height: 8px; pointer-events: none;
+.o-line::after { content: ""; position: absolute; left: -3px; right: -3px; top: 45px; height: 8px; pointer-events: none;
   border: var(--hair) solid rgba(244, 226, 184, var(--hair-a)); clip-path: inset(-2px 3px 4px 3px); }
 
 /* ------------------------------------------------------------ Book a Call: Book a Time's card, as tall as its words */
@@ -86,7 +92,9 @@
 .o-next a { position: relative; }
 .o-next a::after { content: ""; position: absolute; inset: -12px -10px; }   /* a finger-sized place to tap, the layout unchanged */
 
-.a-offer .foot { margin-top: 51.98px; padding: 0 0 18.589px; }
+/* View My Case Studies' underline to the copyright line 60, 8 more than his 52 and a little more than the 57 above the
+   link (Patrick 12-12-26: "Little more space below case studies above footer") */
+.a-offer .foot { margin-top: 59.98px; padding: 0 0 18.589px; }
 
 /* ------------------------------------------------------------ every word 2 px bigger: html.t2 (a390.css says when) */
 /* the title 22 on 29, still 3 more than a single line's 26 with the first line where it was; section headings 18, the

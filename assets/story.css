@@ -24,8 +24,11 @@
 .s-role { margin: 8.86px 0 0 -0.405px; font: 600 11px/15px "Montserrat", sans-serif; color: var(--ink-2); }
 .s-title { margin: 5.8px 0 0 -0.013px; max-width: 300px; font: 700 12px/21px "Montserrat", sans-serif; letter-spacing: .005em;
   word-spacing: .0072em; color: #fff; }
-.s-rule { display: block; width: 64px; height: 2px; margin: 31.39px 0 0 0.077px; background: #cba763; }
-.s-body { margin-top: 40.99px; max-width: 560px; }
+/* the gold line 50 to 51 from the headline's last baseline and from the story's first capitals (Patrick 12-12-26: "A bit
+   more space on either side of the divider", then "is there equal spacing on both sides"; his 31.39 and 40.99 put
+   it 37 and 48) */
+.s-rule { display: block; width: 64px; height: 2px; margin: 44.39px 0 0 0.077px; background: #cba763; }
+.s-body { margin-top: 43.99px; max-width: 560px; }
 .s-body p { font: 500 12px/24px "Montserrat", sans-serif; color: var(--ink-2); }
 .s-body p + p { margin-top: 13px; }
 

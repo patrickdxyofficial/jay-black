@@ -97,7 +97,9 @@
 /* ------------------------------------------------------------ the main page (01 Main page - 390.pdf, 875 tall) */
 .a-hub {
   --h-name: 18.866px; --h-line: 10.684px; --h-group1: 29.973px; --h-label: 9.836px; --h-pad-top: 9.375px; --h-text: 4.442px;
-  --h-group: 22.586px; --h-foot: 52.853px; --h-foot-bottom: 13.861px;   /* fitted; --h-foot: 64 from the last card's line to the copyright's baseline (Patrick 11-12-26, was his 27.15) */
+  --h-group: 34.919px; --h-foot: 52.853px; --h-foot-bottom: 13.861px;   /* fitted; --h-foot: 64 from the last card's line to the copyright's baseline (Patrick 11-12-26, was his 27.15) */
+  /* --h-group: a card's line to the next section's name 36 painted, the same as Jay's line to "Start Here" (Patrick
+     12-12-26: "We need more spacing here between the sections"; it was his 22.586, 23.7 painted) */
   --h-pad-left: 7.314px; --h-chev: 13.132px; --h-text-w: 294px;  /* fitted */
   --h-name-x: .204px; --h-line2-x: 109.166px; --h-line-hang: 17.719px; --f-copy: 106.006px; --f-legal: 127.159px;   /* fitted */
 }
@@ -189,7 +191,9 @@
 
 /* ------------------------------------------------------------ Case Studies (the cards, each opening its story) */
 .a-cases {
-  --c-list: 125.63px; --c-tag: 12.734px; --c-pad-top: 20.358px; --c-role: 8.857px; --c-title: 5.806px; --c-item: 22.476px; --c-foot: 52.856px;
+  --c-list: 125.63px; --c-tag: 12.734px; --c-pad-top: 20.358px; --c-role: 8.857px; --c-title: 5.806px; --c-item: 34.476px; --c-foot: 52.856px;
+  /* --c-item: a card's line to the next "Case Study 00x" 36 painted, as between the main page's sections (Patrick
+     12-12-26: "Just need a bit better spacing between the case studies"; it was his 22.476, 24 painted) */
   --c-foot-bottom: 18.589px;   /* fitted */
   --c-pad-left: 12.124px; --c-chev: 22.218px;   /* fitted */
 }
