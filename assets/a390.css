@@ -302,8 +302,13 @@
 /* the page as much taller than the screen as its content is taller than at the design size (build.py BOOK_FIT measures it
    on the phone), so the room over the copyright is the design size's (Patrick 14-12-26). Against 100svh, the screen with
    Safari's bar showing, which never changes: the page scrolls those few px, Safari then shrinks its bar, and against 100dvh
-   the page grew with it and the footer jumped down mid-scroll (Patrick on his iPhone: "how it is now is terrible") */
-.t2 .a-book { min-height: calc(100vh + var(--b-extra, 0px)); min-height: calc(100svh + var(--b-extra, 0px)); }
+   the page grew with it and the footer jumped down mid-scroll (Patrick on his iPhone: "how it is now is terrible").
+   Phones only: on a computer the column is always 390, the extra is 46, and the page ran past the window with Privacy Policy
+   out of sight (Patrick: "why does ... the book a call page make me scroll on the desktop ... that shouldn't be the case");
+   there it is one window again, the footer on its bottom edge */
+@media (max-width: 767.98px) {
+  .t2 .a-book { min-height: calc(100vh + var(--b-extra, 0px)); min-height: calc(100svh + var(--b-extra, 0px)); }
+}
 .t2 .a-email { font-size: 14px; line-height: 20px; --b-under: 26.65px; }
 .t2 .a-email::after { left: -1.304px; width: 185.56px; }
 /* Case Studies: labels 14, names 18, roles 13, headlines 14 as wide as the card lets them, each card as tall as its
