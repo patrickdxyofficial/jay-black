@@ -94,7 +94,7 @@
 
 /* View My Case Studies' underline to the copyright line 60, 8 more than his 52 and a little more than the 57 above the
    link (Patrick 12-12-26: "Little more space below case studies above footer") */
-.a-offer .foot { margin-top: 59.98px; padding: 0 0 18.589px; }
+.a-offer .foot { margin-top: 59.98px; padding: 0 0 30px; }   /* bottom: Patrick 14-12-26: "30 pixels under privacy policy on all pages" (was his 18.589) */
 
 /* ------------------------------------------------------------ every word 2 px bigger: html.t2 (a390.css says when) */
 /* the title 22 on 29, still 3 more than a single line's 26 with the first line where it was; section headings 18, the

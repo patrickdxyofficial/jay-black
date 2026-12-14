@@ -39,7 +39,7 @@
    it up to 1.3 px on an iPhone.
    the footer: the copyright at 10, the links at 11 in white with plain " | " between them */
 /* the footer 64 below the story's last line (Patrick 11-12-26: "like a normal website"; his artboard had it 268.8 below, filling 2400) */
-.story-page .foot { margin-top: 45.014px; padding: 0 0 37.472px; text-align: center; }
+.story-page .foot { margin-top: 45.014px; padding: 0 0 30px; text-align: center; }   /* bottom: Patrick 14-12-26: "30 pixels under privacy policy on all pages" (was his 37.472) */
 .story-page .foot-copy { font: 600 10px/15px "Montserrat", sans-serif; color: var(--ink-3); }
 .story-page .foot-legal { margin-top: 1.872px; font: 600 11px/16px "Montserrat", sans-serif; color: #fff; }
 .story-page .foot-legal .sep { margin: 0; color: inherit; }

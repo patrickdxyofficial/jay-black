@@ -23,4 +23,4 @@
 .a-legal .a-intro b { font-weight: 700; }
 
 /* the last line to the footer as on the offer pages */
-.a-legal .foot { margin-top: 59.98px; padding: 0 0 18.589px; }
+.a-legal .foot { margin-top: 59.98px; padding: 0 0 30px; }   /* bottom: Patrick 14-12-26: "30 pixels under privacy policy on all pages" (was 18.589) */

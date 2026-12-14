@@ -97,7 +97,7 @@
 /* ------------------------------------------------------------ the main page (01 Main page - 390.pdf, 875 tall) */
 .a-hub {
   --h-name: 18.866px; --h-line: 10.684px; --h-group1: 29.973px; --h-label: 9.836px; --h-pad-top: 9.375px; --h-text: 4.442px;
-  --h-group: 34.919px; --h-foot: 52.853px; --h-foot-bottom: 13.861px;   /* fitted; --h-foot: 64 from the last card's line to the copyright's baseline (Patrick 11-12-26, was his 27.15) */
+  --h-group: 34.919px; --h-foot: 56.853px; --h-foot-bottom: 30px;   /* fitted; --h-foot: 64 from the last card's line to the copyright's baseline (Patrick 11-12-26, was his 27.15); 52.853 / 13.861 until 14-12-26, then Jay's call ("there needs to be more space below it") and Patrick 14-12-26: "double what you just made" = double the 2 and 5 from the call, so 4 more above and 10 more below; then under the links: Patrick 14-12-26: "30 pixels under privacy policy on all pages" (was his 13.861) */
   /* --h-group: a card's line to the next section's name 36 painted, the same as Jay's line to "Start Here" (Patrick
      12-12-26: "We need more spacing here between the sections"; it was his 22.586, 23.7 painted) */
   --h-pad-left: 7.314px; --h-chev: 13.132px; --h-text-w: 294px;  /* fitted */
@@ -121,8 +121,8 @@
 .a-card { --ch: 97.132px; --cpt: var(--h-pad-top); --cpl: var(--h-pad-left); --ctg: var(--h-text); --ctx: .405px; --cr: var(--h-chev); --cy: 0px; --cdx: 0px;
   box-sizing: border-box; height: var(--ch); left: var(--cdx); padding: var(--cpt) 0 0 var(--cpl); }
 .a-card + .a-card { margin-top: 14.028px; }   /* 14.314 line to line: double his 7.157 (Patrick 11-12-26) */
-.a-card-title { display: block; font: 700 16px/20px var(--mont); color: #fff; }
-.a-card-text { display: block; margin: var(--ctg) 0 0 var(--ctx); max-width: var(--ctw, var(--h-text-w)); font: 600 11px/18px var(--mont); color: var(--ink-74); }
+.a-card-title { display: block; font: 600 16px/20px var(--mont); color: #fff; }   /* SemiBold, his Bold one weight lighter (Jay 14-12-26: "reduce the boldness") */
+.a-card-text { display: block; margin: var(--ctg) 0 0 var(--ctx); max-width: var(--ctw, var(--h-text-w)); font: 500 11px/18px var(--mont); color: var(--ink-74); }   /* Medium, his SemiBold one lighter (14-12-26) */
 /* each card where Patrick put it, against Book a Call's: line height 99.323 / 95.998 / 96.832 against 96.832, the
    title 1.22 / 0.723 / 0 lower and 2.362 / 3.589 / 0.008 further left, the text 0.908 lower / 1.92 higher / level */
 .a-card[data-card="private-coaching"] { --ch: 99.623px; --cpt: calc(var(--h-pad-top) + 1.22px); --cpl: calc(var(--h-pad-left) - 2.362px);
@@ -162,7 +162,7 @@
 /* ------------------------------------------------------------ Book a Call (02 Book a Call - 390.pdf, one 844 screen) */
 .a-book {
   --b-time: 85.782px; --b-pad-top: 21.081px; --b-text: 6.857px; --b-btn: 25.312px; --b-btn-pad: 15.188px; --b-email: 20.373px; --b-email-text: 21.156px;
-  --b-under: 22.774px; --b-foot-bottom: 18.529px;   /* fitted */
+  --b-under: 22.774px; --b-foot-bottom: 30px;   /* fitted; foot-bottom: Patrick 14-12-26: "30 pixels under privacy policy on all pages" (was his 18.529) */
   --b-pad-left: 11.889px; --b-hang: 1.104px; --b-intro2-x: 1.208px;   /* fitted */
 }
 .a-box { height: 169.188px; padding: var(--b-pad-top) 0 0 var(--b-pad-left); }
@@ -194,7 +194,7 @@
   --c-list: 125.63px; --c-tag: 12.734px; --c-pad-top: 20.358px; --c-role: 8.857px; --c-title: 5.806px; --c-item: 34.476px; --c-foot: 52.856px;
   /* --c-item: a card's line to the next "Case Study 00x" 36 painted, as between the main page's sections (Patrick
      12-12-26: "Just need a bit better spacing between the case studies"; it was his 22.476, 24 painted) */
-  --c-foot-bottom: 18.589px;   /* fitted */
+  --c-foot-bottom: 30px;   /* Patrick 14-12-26: "30 pixels under privacy policy on all pages" (was his 18.589) */
   --c-pad-left: 12.124px; --c-chev: 22.218px;   /* fitted */
 }
 .a-cases .a-intro { max-width: none; }
