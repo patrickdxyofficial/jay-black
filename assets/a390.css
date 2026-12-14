@@ -106,8 +106,9 @@
 .a-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 39.058px; }
 .a-photo { position: relative; width: 124.877px; height: 124.877px; border-radius: 50%; }
 .a-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.a-photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
-  box-shadow: 0 0 0 .15px var(--stroke), inset 0 0 0 .15px var(--stroke); }
+/* no ring round the photo (Jay picked it from the dropdown, Patrick 14-12-26: "we're going to go with no border"); until then
+   it was the 0.3 gold line (--stroke) as two .15px shadows: box-shadow: 0 0 0 .15px var(--stroke), inset 0 0 0 .15px var(--stroke) */
+.a-photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: none; }
 .a-name { position: relative; left: var(--h-name-x); margin-top: var(--h-name); font: 500 26px/32px var(--mont); letter-spacing: .005em; word-spacing: .0066em; color: var(--ink); }
 /* the line under the name: his two lines are not centred (68.115 and 85.834 from the left, the second 1.7 left of centre),
    and Safari centres a line up to 0.6 px away from Chrome, so each line is set from the left, measured from the page's
@@ -115,6 +116,7 @@
 .a-line { align-self: stretch; margin-top: var(--h-line); padding-left: calc(50% - var(--h-line2-x)); text-align: left;
   font: 600 13px/22px var(--mont); color: var(--ink-78); }
 .a-line::before { content: ""; margin-left: calc(0px - var(--h-line-hang)); }
+.a-line .kd { white-space: nowrap; }   /* its second line held together (build.py tag_line) */
 .a-group { margin-top: var(--h-group1); }
 .a-group + .a-group { margin-top: var(--h-group); }
 .a-label { margin: 0 0 var(--h-label) -0.344px; font: 500 12px/14px var(--mont); letter-spacing: .02em; word-spacing: .0175em; color: var(--between); }
