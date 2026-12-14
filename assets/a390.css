@@ -277,7 +277,13 @@
    line hanging 17.719 out of it, scaled by 15/13 so it still breaks after "want"), labels 14, card titles 18, card text
    13 as wide as the card lets it; the same 24.25 of room for the bigger type */
 .t2 .a-hub .a-name { font-size: 28px; line-height: 34px; }
-.t2 .a-hub .a-line { font-size: 15px; line-height: 25px; padding-left: calc(50% - 125.961px); }
+/* Jay 14-12-26 (voice notes, on the 2 px bigger page): "the space in between the sentences is slightly too big ... not
+   much, just a little bit" = the line's two lines 2 closer (line height 25 to 23: 13 to 11 of black between them as
+   painted); the 1 more above it keeps its first line where it was under his name. Then "a little bit more separation"
+   between the line and Start Here, "two, three, four pixels ... whatever looks best" = 4 more as painted (37 to 41):
+   --h-group1 5 more (29.973), 1 of it for the line's box, which got shorter. The design size is as it was. */
+.t2 .a-hub { --h-group1: 34.973px; }
+.t2 .a-hub .a-line { font-size: 15px; line-height: 23px; margin-top: calc(var(--h-line) + 1px); padding-left: calc(50% - 125.961px); }
 .t2 .a-hub .a-line::before { margin-left: -20.445px; }
 .t2 .a-hub .a-label { font-size: 14px; line-height: 16px; }
 .t2 .a-hub .a-card-title { font-size: 18px; line-height: 23px; }
@@ -294,8 +300,10 @@
 .t2 .a-box-text { font-size: 14px; line-height: 20px; }
 .t2 .a-book .a-box { height: auto; min-height: 175.188px; padding-bottom: 35.31px; }
 /* the page as much taller than the screen as its content is taller than at the design size (build.py BOOK_FIT measures it
-   on the phone), so the room over the copyright is the design size's (Patrick 14-12-26) */
-.t2 .a-book { min-height: calc(100vh + var(--b-extra, 0px)); min-height: calc(100dvh + var(--b-extra, 0px)); }
+   on the phone), so the room over the copyright is the design size's (Patrick 14-12-26). Against 100svh, the screen with
+   Safari's bar showing, which never changes: the page scrolls those few px, Safari then shrinks its bar, and against 100dvh
+   the page grew with it and the footer jumped down mid-scroll (Patrick on his iPhone: "how it is now is terrible") */
+.t2 .a-book { min-height: calc(100vh + var(--b-extra, 0px)); min-height: calc(100svh + var(--b-extra, 0px)); }
 .t2 .a-email { font-size: 14px; line-height: 20px; --b-under: 26.65px; }
 .t2 .a-email::after { left: -1.304px; width: 185.56px; }
 /* Case Studies: labels 14, names 18, roles 13, headlines 14 as wide as the card lets them, each card as tall as its
