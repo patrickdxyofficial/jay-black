@@ -293,7 +293,10 @@
 .t2 .a-hub .a-label { font-size: 14px; line-height: 16px; }
 .t2 .a-hub .a-card-title { font-size: 18px; line-height: 23px; }
 .t2 .a-hub .a-card-text { font-size: 13px; line-height: 21px; max-width: calc(100% - var(--ctx) - var(--cr) - 15.03px); }
-.t2 .a-hub .a-card, .t2 .a-hub .a-card[data-card] { --cpt: 21.375px; padding-bottom: 18.41px; }
+/* then 4 less above the title and under the last line of all four cards (Jay 14-12-26: "these boxes are just a little too much
+   bigger than they need to be"; picked from the card room dropdown, it was 21.375 and 18.41): words, widths and the gaps between
+   cards as they were. The design size keeps its 22.185 and 19.19. */
+.t2 .a-hub .a-card, .t2 .a-hub .a-card[data-card] { --cpt: 17.375px; padding-bottom: 14.41px; }
 /* the words Patrick moved down a line at this size ("the", "me", "of", "the"), each tied to the next (build.py
    KEEP_TOGETHER) */
 .t2 .kt { white-space: nowrap; }
