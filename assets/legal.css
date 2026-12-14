@@ -1,0 +1,26 @@
+/* The legal pages: Privacy Policy, Confidentiality and Terms of Service (Patrick 12-12-26 sent their copy; build.py
+   build_legal). No Affinity design of them yet, so each piece is a piece of a locked page at that page's own numbers:
+   the band, the back arrow, the title and the line under it are an offer page's (a390.css, offer.css: .o-top, .a-head),
+   the text and the numbered headings an offer section's (.o-sec, .o-h, 12 on 24 and 16 on 20), the address the offer
+   pages' white underlined email. Only what those pages do not have is here. */
+
+/* the heading and its line under it, and the footer in the middle: the offer pages' numbers (offer.css .a-offer),
+   which are Book a Call's */
+.a-legal {
+  --p-head: 16.192px; --p-intro: 14px; --p-intro2: 8.15px;
+  --f-copy: 121.682px; --f-legal: 136.887px;
+}
+
+/* one section to the next, with no divider between them (nine on Privacy Policy): clearly more than one paragraph to
+   the next (13), less than the offer pages' 96 round a divider */
+.a-legal .o-sec + .o-sec { margin-top: 32px; }
+
+/* the address on its own line, white on a 0.8 white line 7.7 under the words' baseline, as the offer pages' email */
+.a-legal .l-mail a { color: #fff; text-decoration: underline; text-decoration-thickness: .8px; text-underline-offset: 7.7px; }
+.a-legal .l-mail a:focus-visible { outline: 1px solid var(--between); outline-offset: 4px; }
+
+/* the words the copy has in bold (Effective Date:) */
+.a-legal .a-intro b { font-weight: 700; }
+
+/* the last line to the footer as on the offer pages */
+.a-legal .foot { margin-top: 59.98px; padding: 0 0 18.589px; }
