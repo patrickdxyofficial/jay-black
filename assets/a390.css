@@ -285,8 +285,11 @@
    between the line and Start Here, "two, three, four pixels ... whatever looks best" = 4 more as painted (37 to 41):
    --h-group1 5 more (29.973), 1 of it for the line's box, which got shorter. The design size is as it was. */
 .t2 .a-hub { --h-group1: 34.973px; }
-.t2 .a-hub .a-line { font-size: 15px; line-height: 23px; margin-top: calc(var(--h-line) + 1px); padding-left: calc(50% - 125.961px); }
-.t2 .a-hub .a-line::before { margin-left: -20.445px; }
+/* then 14 (Jay picked it from the size dropdown, 14-12-26: "14px is perfect"; it was 15 on 23 with 1 more above): line spacing 22 and
+   1.33 more above, so his name and the 18.33 over the first line, the 41 to Start Here and the black between the lines (10.67, a
+   third under 11: whole-pixel line spacing) stay as they were; the box start and the hang are 14/15 of 15's, measured */
+.t2 .a-hub .a-line { font-size: 14px; line-height: 22px; margin-top: calc(var(--h-line) + 1.33px); padding-left: calc(50% - 117.563px); }
+.t2 .a-hub .a-line::before { margin-left: -19.082px; }
 .t2 .a-hub .a-label { font-size: 14px; line-height: 16px; }
 .t2 .a-hub .a-card-title { font-size: 18px; line-height: 23px; }
 .t2 .a-hub .a-card-text { font-size: 13px; line-height: 21px; max-width: calc(100% - var(--ctx) - var(--cr) - 15.03px); }
