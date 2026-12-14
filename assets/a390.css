@@ -247,6 +247,9 @@
     height: max(calc(214.289px - 54px), calc(100% + 29.961px)); background: rgba(145, 145, 145, .12);
     box-shadow: 0 0 0 100vmax rgba(145, 145, 145, .12); clip-path: inset(0 -100vmax); }
 }
+/* desktop at 2 px bigger: the column is always 390 there, and Book a Call's heading runs to 228.328, past his 214.289 band
+   (Patrick 14-12-26: "wtf is this (desktop)"), so the band ends 29.961 under it as on phones. Case Studies' ends at 180.2, inside his. */
+@media (min-width: 768px) { .t2 .a-book { background-size: 100% 258.289px; } }
 /* a case's card is his 153.733 unless its headline runs longer (James's ran 3 out of it at 320), 20.734 under it */
 .a-cases .a-case { height: auto; min-height: 153.733px; padding-bottom: 20.734px; }
 
@@ -263,8 +266,9 @@
 
 /* ------------------------------------------------------------ every word 2 px bigger: html.t2 */
 /* Patrick 11-12-26 evening: "test everything 2 sizes bigger, and then obviously adjust the cards accordingly. Don't
-   change the CTA buttons or the CTA text". On while the review page v/phone.html has its "2 px bigger" button on: it
-   puts the class t2 on each page it shows. Opened alone, a page is his sizes until he picks. Every word but the
+   change the CTA buttons or the CTA text". ON ON EVERY PAGE since 14-12-26 (Patrick: "we're going to run with the 2
+   sizes bigger one"): build.py puts the class t2 on each page. The rules without .t2 are his design size, kept whole:
+   take the class off in build.py to go back (DESIGN.md, "The design size"). Every word but the
    footer's and the buttons' is 2 px bigger, each line height the old one's proportion, rounded to a whole pixel (WebKit
    drops a fraction: story.css). The story pages' sizes are in story.css, the offer pages' in offer.css. */
 .t2 .a390 .a-title { font-size: 22px; line-height: 26px; }
@@ -289,6 +293,9 @@
 .t2 .a-box-title { font-size: 18px; line-height: 23px; }
 .t2 .a-box-text { font-size: 14px; line-height: 20px; }
 .t2 .a-book .a-box { height: auto; min-height: 175.188px; padding-bottom: 35.31px; }
+/* the page as much taller than the screen as its content is taller than at the design size (build.py BOOK_FIT measures it
+   on the phone), so the room over the copyright is the design size's (Patrick 14-12-26) */
+.t2 .a-book { min-height: calc(100vh + var(--b-extra, 0px)); min-height: calc(100dvh + var(--b-extra, 0px)); }
 .t2 .a-email { font-size: 14px; line-height: 20px; --b-under: 26.65px; }
 .t2 .a-email::after { left: -1.304px; width: 185.56px; }
 /* Case Studies: labels 14, names 18, roles 13, headlines 14 as wide as the card lets them, each card as tall as its

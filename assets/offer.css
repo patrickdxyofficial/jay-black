@@ -96,7 +96,7 @@
    link (Patrick 12-12-26: "Little more space below case studies above footer") */
 .a-offer .foot { margin-top: 59.98px; padding: 0 0 30px; }   /* bottom: Patrick 14-12-26: "30 pixels under privacy policy on all pages" (was his 18.589) */
 
-/* ------------------------------------------------------------ every word 2 px bigger: html.t2 (a390.css says when) */
+/* ------------------------------------------------------------ every word 2 px bigger: html.t2, on every page since 14-12-26 (a390.css) */
 /* the title 22 on 29, still 3 more than a single line's 26 with the first line where it was; section headings 18, the
    text 14 on 28 with the list's dot on the first line's middle, the bold line 14, the fee 28, the card's text (a390.css)
    and the email line 14 with its line as far under in proportion, View My Case Studies 17. The button is unchanged. */
