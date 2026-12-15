@@ -33,6 +33,9 @@
    (Patrick's Affinity design 11-12-26: "I increased the spacing ... by about 3 points"; measured 3.07 on the word
    Black). The first line stays where it was: half the extra leading is taken back above it and below the second. */
 .a-offer .a-title { line-height: 27px; margin-top: -1.5px; margin-bottom: -1.5px; }
+/* the two paragraphs on the band in Medium, the section text's weight (Patrick 15-12-26: "unbold this"; was SemiBold,
+   as on Book a Call and Case Studies, which keep it) */
+.a-offer .a-intro { font-weight: 500; }
 
 /* ------------------------------------------------------------ the sections */
 .a390 .o-main { padding-top: 54px; }
@@ -76,7 +79,7 @@
   padding: calc(var(--b-btn-pad) - 2.4385px) 0 0 .12em; text-align: center; }
 /* the card's paragraph at 11, the size of a case's role under its name (Patrick 11-12-26: "drop it to 11"; it was Book
    a Time's 12), 11 on 16 keeping its line spacing in proportion; 13 on 18 when the words are 2 px bigger */
-.o-book .a-box-text { font-size: 11px; line-height: 16px; }
+.o-book .a-box-text { font-size: 11px; line-height: 16px; font-weight: 500; }   /* Medium (Patrick 15-12-26: "unbold this"; was SemiBold) */
 
 /* ------------------------------------------------------------ the email line, under the card */
 /* the card's text (SemiBold 12 on 17, its grey), at the column's edge like the sections' text; the address in white
@@ -104,9 +107,16 @@
 .t2 .o-h { font-size: 18px; line-height: 23px; }
 .t2 .o-sec p, .t2 .o-list li { font-size: 14px; line-height: 28px; }
 .t2 .o-list li::before { top: 13.29px; }
+.t2 .o-list li + li { margin-top: 14px; }   /* 4 more between the points (Patrick 15-12-26: "too bunched up"; was 10, the design size's) */
+@media (min-width: 420px) and (max-width: 767.98px) { .o-sq { letter-spacing: -.45px; } }   /* "circumstances." up onto the first line on a 428 or 430 phone (build.py SQUEEZE,
+   Patrick 15-12-26); narrower phones and the desktop keep their breaks: at 320 even a 0.1 squeeze moved a word */
 .t2 .o-sec .o-strong { font-size: 14px; line-height: 25px; }
 .t2 .o-sec .o-amount { font-size: 28px; line-height: 34px; }
-.t2 .o-book .a-box-text { font-size: 13px; line-height: 18px; }
+/* the card's lines 3 further apart (Patrick 15-12-26: "a little bit more spacing between the lines"): 21, the main page
+   cards' line spacing for the same 13 px. Half the extra is taken back above the first line and under the last, so the
+   title, the first line, the last line and the button stay where they were to each other */
+.t2 .o-book .a-box-text { font-size: 13px; line-height: 21px; margin-top: calc(var(--b-text) - 1.5px); }
+.t2 .o-book .a-btn { margin-top: calc(var(--b-btn) + .9385px); }
 .t2 .o-mail { font-size: 14px; line-height: 20px; }
 .t2 .o-mail a { text-underline-offset: 9px; }
 .t2 .o-next { font-size: 17px; line-height: 23px; }
