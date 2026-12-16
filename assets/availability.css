@@ -1,5 +1,0 @@
-/* The Availability page (build.py build_availability): Jay's Calendly link 01 built in under the legal pages' band.
-   900 px is a floor while the calendar loads; data-resize then sets its real height. The -6px meets Calendly's own
-   inner padding so its edge lines up with the title above. */
-.a-avail .cal-main { padding-top: 20px; }
-.a-avail .calendly-inline-widget { min-width: 320px; height: 900px; margin: 0 -6px; }
