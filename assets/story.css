@@ -9,16 +9,18 @@
    - the story wraps at 335 wide (every one of its 58 lines breaks where the design's does at 334.75 to 335.15), the
      headline at 300 (295.75 to 302.95); text-wrap: wrap, so Chrome breaks lines the way Affinity does.
    - the headline's spaces are 0.086 px wider in the design than Chrome draws them at the same tracking (word-spacing). */
-@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Bold.ttf) format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Medium.woff2) format("woff2"), url(fonts/Montserrat-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.woff2) format("woff2"), url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Bold.woff2) format("woff2"), url(fonts/Montserrat-Bold.ttf) format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 
 .story * { text-wrap: wrap; font-synthesis: none; }
 /* the back arrow in one solid grey, as in the design: the site's see-through grey paints its two strokes twice where they
    meet, so the tip shows brighter (#DDD9D1 against #A9A7A1); gold on hover as on every page */
 .story-page .bar-back { color: #a9a7a1; }
+/* the back arrow on the text's left edge (Patrick 16-12-26): its paint starts 14 px inside its 44 px tap box */
+.story-page .bar { padding-left: calc(var(--pad) - 14px); }
 /* the column: the story's left edge where the design's is, 26.62 from the page's edge, and 335 wide at 390 */
-@media (max-width: 767.98px) { .story { padding: 0 28.3782px 0 26.6218px; } }
+@media (max-width: 767.98px) { .story { padding: 0 28.3782px 0 26.6218px; } .story-page .bar { padding-left: 12.6218px; } }
 .s-label { margin: 24.49px 0 0 -0.588px; font: 400 12px/14px var(--sans); letter-spacing: .02em; color: var(--between); }
 .s-name { margin: 33.3px 0 0 -1.315px; font: 700 16px/20px "Montserrat", sans-serif; letter-spacing: .005em; color: #fff; }
 .s-role { margin: 8.86px 0 0 -0.405px; font: 600 11px/15px "Montserrat", sans-serif; color: var(--ink-2); }

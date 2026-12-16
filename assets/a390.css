@@ -36,10 +36,10 @@
    - Two changes off the button board (Patrick 11-12-26, v/buttons.html option 0): the button has that board's first
      style (gold gradient, 4px corners, soft light under it) at his Affinity size, and every box has half of that
      board card's glow round it, on top of the line's own glow. */
-@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Bold.ttf) format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Tenor Sans"; src: url(fonts/TenorSans-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Medium.woff2) format("woff2"), url(fonts/Montserrat-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.woff2) format("woff2"), url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Bold.woff2) format("woff2"), url(fonts/Montserrat-Bold.ttf) format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tenor Sans"; src: url(fonts/TenorSans-Regular.woff2) format("woff2"), url(fonts/TenorSans-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 
 .a390 {
   --ink: #f2eee6;
@@ -66,7 +66,9 @@
    file; the margin puts back the font's own f-e kern (-8), which a span's edge drops */
 .k-fi { margin-right: -.123em; }    /* "confidential.": the d 1.476 closer to the fi, as in his file */
 .a390 .a-wrap { width: 100%; max-width: 390px; margin: 0 auto; padding: 0 26.472px; }
-.a390 .bar { max-width: 390px; }
+.a390 .bar { max-width: 390px; padding-left: 12.472px; }
+/* the back arrow on the text's left edge (Patrick 16-12-26: "the back arrow has to be left aligned with the text"): its
+   paint starts 14 px inside its 44 px tap box (measured at 3x), so the box starts 14 px before the column's 26.472 */
 /* the back arrow in one solid grey (#A9A7A1, as the design's): see-through grey would paint the tip twice */
 .a390 .bar-back { color: #a9a7a1; }
 
@@ -225,7 +227,7 @@
    between the two margins). */
 @media (max-width: 767.98px) {
   .a390 .a-wrap { max-width: none; padding: 0 28.3782px 0 26.6218px; }
-  .a390 .bar { max-width: none; }
+  .a390 .bar { max-width: none; padding-left: 12.6218px; }   /* the arrow on the phone column's 26.6218 */
   .a-hub .a-hero { margin-right: -1.7564px; }
 }
 /* each heading, its paragraphs and the labels start exactly where a story's words do (his files had them .776 in and

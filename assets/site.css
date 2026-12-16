@@ -3,14 +3,14 @@
    actions only. Every size below is a phone size (390 wide); the desktop step
    is at the bottom. */
 
-@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-Italic.ttf) format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-MediumItalic.ttf) format("truetype"); font-weight: 500; font-style: italic; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url(fonts/Figtree-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url(fonts/Figtree-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url(fonts/Figtree-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-Regular.woff2) format("woff2"), url(fonts/CormorantGaramond-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-Medium.woff2) format("woff2"), url(fonts/CormorantGaramond-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-SemiBold.woff2) format("woff2"), url(fonts/CormorantGaramond-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-Italic.woff2) format("woff2"), url(fonts/CormorantGaramond-Italic.ttf) format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-MediumItalic.woff2) format("woff2"), url(fonts/CormorantGaramond-MediumItalic.ttf) format("truetype"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(fonts/Figtree-Regular.woff2) format("woff2"), url(fonts/Figtree-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(fonts/Figtree-Medium.woff2) format("woff2"), url(fonts/Figtree-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(fonts/Figtree-SemiBold.woff2) format("woff2"), url(fonts/Figtree-SemiBold.ttf) format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
 
 :root {
   --bg: #000;

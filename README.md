@@ -1,1 +1,1 @@
-Jay Black's site, shared by link for review before it goes live.
+Jay Black's site, live at https://www.jayandrewblack.com/

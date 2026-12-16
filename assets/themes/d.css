@@ -11,9 +11,9 @@
    - name and line under the photo: option 0 on v/name.html (picked 09-12-26): the name as it was,
      the line upright instead of italic; upright letters are wider, so the line may be 320 wide
      on a phone (312 measured keeps it on two lines; 310 broke it onto three) */
-@font-face { font-family: "EB Garamond"; src: url(../fonts/EBGaramond-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "EB Garamond"; src: url(../fonts/EBGaramond-MediumItalic.ttf) format("truetype"); font-weight: 500; font-style: italic; font-display: swap; }
-@font-face { font-family: "Tenor Sans"; src: url(../fonts/TenorSans-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(../fonts/EBGaramond-Medium.woff2) format("woff2"), url(../fonts/EBGaramond-Medium.ttf) format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(../fonts/EBGaramond-MediumItalic.woff2) format("woff2"), url(../fonts/EBGaramond-MediumItalic.ttf) format("truetype"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Tenor Sans"; src: url(../fonts/TenorSans-Regular.woff2) format("woff2"), url(../fonts/TenorSans-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
   --serif: "EB Garamond", Garamond, serif;
