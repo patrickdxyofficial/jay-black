@@ -1,0 +1,81 @@
+/* The questionnaire (Jay 18-12-26; build.py build_questionnaire, assets/questionnaire.js), on one page since 21-12-26:
+   his email, then Jay's four questions, then SUBMIT (Jay, 19-12 call: "have the four questions listed out ... I want
+   them to know that there's only four questions").
+
+   In the style of The Quantum World's apply form (www.thequantumworld.co, tqw-landing/index.html "FORM", itself ported
+   from tqw-funnel), at its own numbers, with its teal turned to Jay's gold (Patrick 21-12-26: "no box or anything ...
+   the same exact style like that page ... yes gold"): no card round the questions; each question's number and arrow in
+   Space Mono over it; the question 20 on 1.32 SemiBold; open fields with a faint line, 8 round, lit gold when he is in
+   one; the error line in red under it; the black button with the glowing gold outline. The band, the back arrow, the
+   title and the lines under it, and the footer, stay Jay's site's (an offer page's).
+
+   Phone rules from the Build Lessons ("Mobile multi-step forms"): every field 16 px or more on a phone so iOS never
+   zooms; Chrome's autofill kept black, which needs an opaque line ("Chrome's autofill repaint"): the apply form's
+   white at 8% on black is #141414. */
+@font-face { font-family: "Space Mono"; src: url(fonts/SpaceMono-Regular.woff2) format("woff2"), url(fonts/SpaceMono-Regular.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+
+.a-quest {
+  --p-head: 16.192px; --p-intro: 14px; --p-intro2: 8.15px;   /* the heading and its lines: Book a Call's */
+  --f-copy: 121.682px; --f-legal: 136.887px;                 /* the footer: Book a Call's */
+  --q-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --q-field: #030304;   /* the apply form's field: rgba(12, 12, 14, .25) on black */
+  --q-edge: #141414;    /* its line: white at 8% on black, opaque */
+  --q-lit: rgba(224, 196, 143, .45);   /* the line when he is in a field: the apply form's teal at .45, in Jay's gold (#e0c48f) */
+  --q-error: #e05555;
+}
+.a-quest .a-intro { font-weight: 500; }
+.a390 .q-main { padding-top: 54px; }
+
+.q-fields[hidden], .q-done[hidden], .q-call[hidden] { display: none; }
+.q-item + .q-item { margin-top: 52px; }
+
+/* Jay's own line when he fills it in for a man on the call (?by=jay) */
+.q-call { margin: 0 0 32px; font: 600 13px/18px var(--mont); letter-spacing: .02em; color: var(--between); }
+
+.q-num { display: flex; align-items: center; gap: 7px; margin: 0 0 12px; font: 400 12px/1.2 var(--q-mono);
+  letter-spacing: .06em; color: rgba(255, 255, 255, .8); }
+.q-label { display: block; font: 600 20px/1.32 var(--mont); color: #fff; }
+.q-item .q-label, .q-done .q-label { font-size: 18px; line-height: 23px; }   /* the questions, the email's and Thank You: Book a Time's size on Book a Call (Patrick 21-12-26: "yes 18 px"), SemiBold kept */
+.q-item .q-sub, .q-done .q-sub { font-size: 14px; line-height: 20px; }   /* the email's help line and the line under Thank You: Book a Time's text size (Patrick 21-12-26) */
+.q-sub { margin-top: 9px; font: 500 12.5px/1.65 var(--mont); color: rgba(255, 255, 255, .8); }
+
+.q-in { display: block; width: 100%; box-sizing: border-box; margin-top: 26px; padding: 15px 16px;
+  border: 1px solid var(--q-edge); border-radius: 8px; background: var(--q-field); color: #fff;
+  font: 500 15px/1.4 var(--mont); caret-color: var(--chev); outline: none; -webkit-appearance: none; appearance: none;
+  touch-action: manipulation; transition: border-color .15s; }
+.q-ta { min-height: 120px; line-height: 1.65; resize: none; }
+.q-in:focus { border-color: var(--q-lit); }
+.q-in[aria-invalid="true"] { border-color: rgba(224, 85, 85, .55); }
+/* 16 px on a phone and any touch screen: below that iOS zooms in on the field ("zoom creep"), as the apply form */
+@media (max-width: 640px) { .q-in { font-size: 16px; } }
+@media (pointer: coarse) { .q-in { font-size: 16px; } }
+/* Chrome paints an autofilled field white and ignores background: only an inset shadow, the text fill colour and a
+   transition it never finishes keep it black (Build Lessons, "Chrome's autofill repaint") */
+.q-in:-webkit-autofill, .q-in:-webkit-autofill:hover, .q-in:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--q-field) inset; box-shadow: 0 0 0 1000px var(--q-field) inset;
+  -webkit-text-fill-color: #fff; caret-color: var(--chev); transition: background-color 600000s 0s, color 600000s 0s; }
+
+.q-err { margin-top: 12px; font: 500 12px/1.4 var(--mont); color: var(--q-error); }
+.q-err[hidden] { display: none; }
+.q-fail { margin-top: 40px; text-align: center; }
+
+/* the apply form's button: black, a 1.5 outline and its glow, in Jay's gold */
+.q-nav { margin-top: 52px; }
+.q-btn { display: block; width: 100%; max-width: 320px; margin: 0 auto; padding: 14px 28px; box-sizing: border-box;
+  font: 600 13px/1.2 var(--mont); letter-spacing: .01em; text-align: center; color: #fff; background: #000;
+  border: 1.5px solid var(--chev); border-radius: 10px; cursor: pointer; -webkit-appearance: none; appearance: none;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 0 4px rgba(224, 196, 143, .5), 0 0 12px rgba(224, 196, 143, .4), 0 0 28px rgba(224, 196, 143, .28), 0 0 56px rgba(224, 196, 143, .14);
+  transition: transform .2s ease, box-shadow .2s ease; }
+@media (hover: hover) { .q-btn:hover { transform: scale(1.01);
+  box-shadow: 0 0 4px rgba(224, 196, 143, .65), 0 0 14px rgba(224, 196, 143, .5), 0 0 32px rgba(224, 196, 143, .35), 0 0 64px rgba(224, 196, 143, .18); } }
+.q-btn:active { transform: scale(.99); }
+.q-btn:disabled { cursor: progress; opacity: .6; }
+.q-btn:focus-visible { outline: 1px solid var(--between); outline-offset: 4px; }
+
+/* the thank you in the middle, as the apply form's */
+.q-done { text-align: center; }
+.q-done:focus { outline: none; }
+
+/* the footer as on the legal pages */
+.a-quest .foot { margin-top: 59.98px; padding: 0 0 30px; }

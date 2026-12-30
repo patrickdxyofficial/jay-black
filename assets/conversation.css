@@ -1,0 +1,48 @@
+/* The Private Conversation pages (Jay 28-12-26; build.py build_conversation and build_thank_you, assets/conversation.js),
+   on top of a390.css, offer.css and questionnaire.css. Only what those do not have is here: the title and photo in the
+   middle of the band, the grey confidential line, the consent box and the thank-you page. */
+
+/* the title over the photo, both centred, the photo at the main page's size and the main page's room above */
+.a-conv .c-hero { display: flex; flex-direction: column; align-items: center; padding-top: 39px; text-align: center; }
+.c-hero .a-title { margin-left: 0; line-height: 29px; }
+.c-hero .a-photo { margin-top: 24px; }
+.a-conv .o-top { padding-bottom: 32px; }
+
+/* "Your responses will remain strictly confidential.": the light grey of Book a Call's own confidential line (Patrick
+   28-12-26; it was the labels' gold for an hour). Jay has it in italic; the site's font has no italic on file */
+.a-conv .o-sec .c-note { color: var(--ink-78); font-weight: 700; }   /* bold: Patrick 28-12-26 */
+/* and on one line (Patrick 28-12-26): at 14 px bold it is 348 wide against a 337 column, so it takes the largest size
+   that fits, 13.7 on a 390 phone and the desktop, 12.5 at 360. Under a 290 column (a 320 phone) it would be too small to
+   read, so there it stays 14 and wraps */
+.a-conv .o-sec { container-type: inline-size; }
+@container (min-width: 290px) { .a-conv .o-sec .c-note { white-space: nowrap; letter-spacing: -.01em; font-size: min(14px, calc(100cqw / 24.6)); } }
+.a-conv .c-h { margin-bottom: 36px; }
+
+/* his consent: the whole row is the thing to tap, the box 22 square with a line that can be seen (the fields' line is
+   far fainter, and an unseen box would stop him sending) */
+.c-consent { margin-top: 44px; }
+.c-row { display: flex; align-items: flex-start; gap: 14px; padding: 8px 0; cursor: pointer; font: 500 14px/22px var(--mont);
+  color: rgba(255, 255, 255, .8); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.c-tick { flex: none; position: relative; width: 22px; height: 22px; margin: 0; border: 1px solid #a08c66; border-radius: 5px;
+  background: var(--q-field); cursor: pointer; -webkit-appearance: none; appearance: none; transition: border-color .15s; }
+.c-tick::after { content: ""; position: absolute; left: 6.5px; top: 2.5px; width: 5px; height: 10px; border: solid var(--chev);
+  border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
+.c-tick:checked { border-color: var(--chev); }
+.c-tick:checked::after { opacity: 1; }
+.c-tick[aria-invalid="true"] { border-color: var(--q-error); }
+.c-tick:focus-visible { outline: 1px solid var(--between); outline-offset: 3px; }
+.a-conv .c-consent .q-err { margin-top: 4px; }
+.a-conv .q-nav { margin-top: 36px; }
+/* the site's solid gold button (a390.css .a-btn: its gradient, corners, light and words) at Book a Call's 43.627 tall,
+   not the questionnaire's black one with the gold outline (Patrick 28-12-26) */
+.a-conv .q-btn { width: 223.435px; max-width: 100%; height: 43.627px; padding: 0 0 0 .12em; border: 0; border-radius: 4px;
+  background: var(--btn-fill); box-shadow: 0 10px 30px rgba(205, 170, 106, .16); font: 600 11px/14px var(--mont);
+  letter-spacing: .12em; color: #0a0907; white-space: nowrap; transition: transform .35s var(--ease); }
+@media (hover: hover) { .a-conv .q-btn:hover { transform: none; background: var(--btn-fill-hi); box-shadow: 0 10px 30px rgba(205, 170, 106, .16); } }
+.a-conv .q-btn:active { transform: scale(.985); }
+
+/* the thank-you page: one screen, its words in the middle, the footer at the bottom */
+.c-thanks { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.a-conv.c-thanks main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 48px; text-align: center; }
+.c-thanks .o-sec .a-title { margin: 0 0 20px; line-height: 29px; text-wrap: balance; }
+.c-thanks .o-sec .c-sign { margin-top: 26px; color: #fff; font-weight: 600; }
