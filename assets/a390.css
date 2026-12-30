@@ -290,8 +290,10 @@
 /* then 14 (Jay picked it from the size dropdown, 14-12-26: "14px is perfect"; it was 15 on 23 with 1 more above): line spacing 22 and
    1.33 more above, so his name and the 18.33 over the first line, the 41 to Start Here and the black between the lines (10.67, a
    third under 11: whole-pixel line spacing) stay as they were; the box start and the hang are 14/15 of 15's, measured */
-.t2 .a-hub .a-line { font-size: 14px; line-height: 22px; margin-top: calc(var(--h-line) + 1.33px); padding-left: calc(50% - 117.563px); }
-.t2 .a-hub .a-line::before { margin-left: -19.082px; }
+.t2 .a-hub .a-line { font-size: 14px; line-height: 22px; margin-top: calc(var(--h-line) + 1.33px); padding-left: calc(50% - 137.74px); }
+/* "psychological suffering" (Patrick 30-12-26, was "internal") made the second line 43 longer, 19 right of the middle: it now
+   starts 1.095 left of the first line, the two centred on each other; the first line is where it was (117.563 and -19.082) */
+.t2 .a-hub .a-line::before { margin-left: 1.095px; }
 .t2 .a-hub .a-label { font-size: 14px; line-height: 16px; }
 .t2 .a-hub .a-card-title { font-size: 18px; line-height: 23px; }
 .t2 .a-hub .a-card-text { font-size: 13px; line-height: 21px; max-width: calc(100% - var(--ctx) - var(--cr) - 15.03px); }
