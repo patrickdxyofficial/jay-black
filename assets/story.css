@@ -21,6 +21,9 @@
 .story-page .bar { padding-left: calc(var(--pad) - 14px); }
 /* the column: the story's left edge where the design's is, 26.62 from the page's edge, and 335 wide at 390 */
 @media (max-width: 767.98px) { .story { padding: 0 28.3782px 0 26.6218px; } .story-page .bar { padding-left: 12.6218px; } }
+/* wider than a phone: the 560 column in the middle of the page, the back arrow on its left edge. It sat at the left of a 1120
+   wrap, 240 left of the middle (Patrick 30-12-26: "supposed to be like in the middle of the page") */
+@media (min-width: 768px) { .story, .story-page .bar { max-width: calc(560px + 2 * var(--pad)); margin-left: auto; margin-right: auto; } }
 .s-label { margin: 24.49px 0 0 -0.588px; font: 400 12px/14px var(--sans); letter-spacing: .02em; color: var(--between); }
 .s-name { margin: 33.3px 0 0 -1.315px; font: 700 16px/20px "Montserrat", sans-serif; letter-spacing: .005em; color: #fff; }
 .s-role { margin: 8.86px 0 0 -0.405px; font: 600 11px/15px "Montserrat", sans-serif; color: var(--ink-2); }
